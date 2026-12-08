@@ -27,8 +27,8 @@ var HUBNET_LOADING = {
     rules: [
         "Be respectful. No harassment, hate speech or slurs.",
         "No cheating, exploiting or scripts.",
-        "No RDM. Have a reason before you shoot.",
-        "No spam, mic spam or loud noises.",
+        "No RDM. Have a good reason before you kill.",
+        "KOS needs a reason. No ghosting when dead.",
         "Staff decisions are final in game. Appeal on our Discord.",
     ],
 
