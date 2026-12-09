@@ -32,6 +32,9 @@ var HUBNET_LOADING = {
         "Staff decisions are final in game. Appeal on our Discord.",
     ],
 
+    // Snowfall. Leave this out and it snows by itself in December; true = always, false = never.
+    // snow: true,
+
     // Optional background music (an .mp3 or .ogg next to this page). Uses the player's
     // GMod loading-music volume. Leave empty for none.
     music: "",

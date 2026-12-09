@@ -291,5 +291,36 @@ body {
     }
 })();
 </script>
+<!-- December: gentle snowfall. Plain old JavaScript so it runs in the game's built-in browser. -->
+<script>
+(function () {
+    var cfg = window.HUBNET_LOADING || {};
+    if (cfg.snow === false) { return; }
+    if (cfg.snow !== true && new Date().getUTCMonth() !== 11) { return; }
+    var layer = document.createElement("div");
+    layer.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:5";
+    document.body.appendChild(layer);
+    var flakes = [], W = window.innerWidth, H = window.innerHeight, i;
+    for (i = 0; i < 70; i++) {
+        var r = 2 + Math.random() * 4, el = document.createElement("div");
+        el.style.cssText = "position:absolute;border-radius:50%;background:#eef3ff;width:" + r + "px;height:" + r + "px;opacity:" + (0.25 + r / 12);
+        layer.appendChild(el);
+        flakes.push({ el: el, x: Math.random() * W, y: Math.random() * H, v: 20 + r * 12, p: Math.random() * 6.28 });
+    }
+    var last = new Date().getTime();
+    setInterval(function () {
+        var now = new Date().getTime(), dt = Math.min((now - last) / 1000, 0.1);
+        last = now;
+        W = window.innerWidth; H = window.innerHeight;
+        for (var k = 0; k < flakes.length; k++) {
+            var f = flakes[k];
+            f.y += f.v * dt;
+            if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+            f.el.style.left = (f.x + Math.sin(now / 1400 + f.p) * 14) + "px";
+            f.el.style.top = f.y + "px";
+        }
+    }, 33);
+})();
+</script>
 </body>
 </html>
