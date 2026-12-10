@@ -29,7 +29,7 @@ var HUBNET_LOADING = {
         "No cheating, exploiting or scripts.",
         "No RDM. Have a good reason before you kill.",
         "KOS needs a reason. No ghosting when dead.",
-        "Staff decisions are final in game. Appeal on our Discord.",
+        "Staff decisions are final in game.",
     ],
 
     // Snowfall. Leave this out and it snows by itself in December; true = always, false = never.
