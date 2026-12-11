@@ -3,6 +3,13 @@
 var HUBNET_LOADING = {
     network: "HubNet",
     tagline: "Custom servers. One network.",
+
+    // Look: "roles" (innocent / traitor / detective), "winter" (the Christmas lodge), or "auto":
+    // winter all December, roles the rest of the year.
+    theme: "auto",
+    // Roles look: the line under each role, and the big question (leave out for the defaults)
+    // roles: { innocent: "...", traitor: "...", detective: "..." },
+    // question: "Which one are you?",
     discord: "",            // e.g. "discord.gg/yourcode" (shown as text: links can't be clicked while loading)
     website: "",            // e.g. "hubnet.gg"
 
@@ -32,7 +39,7 @@ var HUBNET_LOADING = {
         "Staff decisions are final in game.",
     ],
 
-    // Snowfall. Leave this out and it snows by itself in December; true = always, false = never.
+    // Snowfall. Always on the winter look; true = also on the roles look, false = never.
     // snow: true,
 
     // Optional background music (an .mp3 or .ogg next to this page). Uses the player's

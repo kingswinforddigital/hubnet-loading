@@ -4,149 +4,140 @@
 <meta charset="utf-8">
 <title>HubNet</title>
 <!-- HubNet loading screen. GMod shows this while players join (sv_loadingurl).
-     Written for GMod's old built-in browser too: plain ES5, no CSS variables or grid. -->
+     Two looks: "roles" (innocent / traitor / detective) and "winter" (December).
+     config.js picks one; ?theme=roles or ?theme=winter overrides it, ?demo=1 fakes a join.
+     Written for GMod's old built-in browser too: plain ES5, no flexbox, grid or CSS variables. -->
 <style>
+@font-face { font-family: "HN Anton"; src: url("fonts/Anton-Regular.ttf"); }
+@font-face { font-family: "HN Fira"; src: url("fonts/FiraSans-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "HN Fira"; src: url("fonts/FiraSans-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "HN Lora"; src: url("fonts/Lora.ttf"); }
+@font-face { font-family: "HN Lora"; src: url("fonts/Lora-Italic.ttf"); font-style: italic; }
+
 html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
-body {
-    background: #0a111f;
-    color: #f2f6fc;
-    font-family: "Roboto", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-}
-#bg, #bg2 {
-    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
-    background-size: cover; background-position: center;
-    opacity: 0; -webkit-transition: opacity 1.6s ease; transition: opacity 1.6s ease;
-}
-#bg.on, #bg2.on { opacity: 1; }
-#shade {
-    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
-    background: -webkit-linear-gradient(left, rgba(10,17,31,0.96) 0%, rgba(10,17,31,0.80) 45%, rgba(10,17,31,0.55) 100%);
-    background: linear-gradient(to right, rgba(10,17,31,0.96) 0%, rgba(10,17,31,0.80) 45%, rgba(10,17,31,0.55) 100%);
-}
-#grid {
-    position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: 0.35;
-    background-image:
-        -webkit-linear-gradient(rgba(44,61,92,0.35) 1px, transparent 1px),
-        -webkit-linear-gradient(left, rgba(44,61,92,0.35) 1px, transparent 1px);
-    background-image:
-        linear-gradient(rgba(44,61,92,0.35) 1px, transparent 1px),
-        linear-gradient(to right, rgba(44,61,92,0.35) 1px, transparent 1px);
-    background-size: 64px 64px;
-    -webkit-animation: drift 40s linear infinite; animation: drift 40s linear infinite;
-}
-@-webkit-keyframes drift { from { background-position: 0 0; } to { background-position: 64px 64px; } }
-@keyframes drift { from { background-position: 0 0; } to { background-position: 64px 64px; } }
-#glow {
-    position: absolute; width: 900px; height: 900px; left: -250px; top: -300px; border-radius: 50%;
-    background: -webkit-radial-gradient(center, circle, rgba(26,136,255,0.28) 0%, rgba(26,136,255,0) 65%);
-    background: radial-gradient(circle at center, rgba(26,136,255,0.28) 0%, rgba(26,136,255,0) 65%);
-}
+body { background: #0b0b0b; color: #fff; font-family: "HN Fira", "Segoe UI", Arial, sans-serif; font-weight: 600; -webkit-font-smoothing: antialiased; }
+.theme { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+body.roles #roles, body.winter #winter { display: block; }
 
-/* Top left: network */
-#brand { position: absolute; left: 64px; top: 56px; }
-#brand img { width: 64px; height: 64px; float: left; margin-right: 18px; }
-#brand .name { overflow: hidden; white-space: nowrap; font-size: 30px; font-weight: 900; letter-spacing: 1px; line-height: 64px; }
-#brand .name span { color: #1a88ff; }
+/* ===== Roles ================================================================================ */
+#roles { background: #0b0b0b; }
+.panel { position: absolute; top: -40px; bottom: -40px; width: 42%; -webkit-transform: skewX(-14deg); transform: skewX(-14deg); }
+.panel:after {
+    content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0, rgba(0,0,0,0.08) 2px, transparent 2px, transparent 6px);
+    background: -webkit-repeating-linear-gradient(90deg, rgba(0,0,0,0.08) 0, rgba(0,0,0,0.08) 2px, transparent 2px, transparent 6px);
+}
+.p1 { left: -8%; background: #1f9b4e; }
+.p2 { left: 31%; width: 40%; background: #c9182b; }
+.p3 { left: 70%; width: 45%; background: #1d5fd1; }
+/* the panels slide in once */
+.panel { -webkit-animation: slide 0.9s cubic-bezier(.2,.8,.2,1) both; animation: slide 0.9s cubic-bezier(.2,.8,.2,1) both; }
+.p2 { -webkit-animation-delay: 0.12s; animation-delay: 0.12s; }
+.p3 { -webkit-animation-delay: 0.24s; animation-delay: 0.24s; }
+@-webkit-keyframes slide { from { -webkit-transform: skewX(-14deg) translateY(-110%); } to { -webkit-transform: skewX(-14deg) translateY(0); } }
+@keyframes slide { from { transform: skewX(-14deg) translateY(-110%); } to { transform: skewX(-14deg) translateY(0); } }
 
-/* Top right: clock */
-#clock { position: absolute; right: 64px; top: 64px; text-align: right; }
-#clock .time { font-size: 34px; font-weight: 800; }
-#clock .date { font-size: 15px; color: #92a2be; margin-top: 2px; }
+.role { position: absolute; top: 10%; width: 26%; }
+.role h2 { margin: 0; font: 400 7.2vw/1 "HN Anton", Impact, sans-serif; letter-spacing: 0.1vw; text-transform: uppercase; }
+.role p { margin: 1.4vw 0 0; font-size: 1.35vw; line-height: 1.4; color: rgba(255,255,255,0.9); width: 85%; }
+.r1 { left: 5.5%; } .r2 { left: 40%; } .r3 { left: 76%; width: 23%; }
+.role h2.small { font-size: 5.9vw; padding-top: 1.3vw; }
 
-/* Centre left: the server */
-#server { position: absolute; left: 64px; top: 50%; margin-top: -150px; width: 52%; }
-#server .kicker { font-size: 15px; font-weight: 700; color: #46a2ff; letter-spacing: 3px; text-transform: uppercase; }
-#server .title { font-size: 64px; font-weight: 900; line-height: 1.05; margin: 12px 0 22px 0; }
-.chips { overflow: hidden; }
-.chip {
-    float: left; margin: 0 10px 10px 0; padding: 9px 16px; border-radius: 10px;
-    background: rgba(20,31,52,0.88); border: 1px solid #2c3d5c; font-size: 16px; font-weight: 700;
-}
-.chip b { color: #92a2be; font-weight: 600; margin-right: 8px; }
-#tagline { font-size: 18px; color: #92a2be; margin-top: 14px; }
+#question { position: absolute; left: 0; right: 0; top: 44%; text-align: center; }
+#question h1 { margin: 0; font: 400 6.4vw/1 "HN Anton", Impact, sans-serif; letter-spacing: 0.2vw; text-shadow: 0 0.4vw 0 rgba(0,0,0,0.35); text-transform: uppercase; }
+#question .sub { margin-top: 1vw; font-size: 1.45vw; font-weight: 700; letter-spacing: 0.6vw; text-transform: uppercase; }
 
-/* Right: rules */
-#rules {
-    position: absolute; right: 64px; top: 50%; margin-top: -170px; width: 380px;
-    background: rgba(20,31,52,0.88); border: 1px solid #2c3d5c; border-radius: 14px; padding: 22px 24px;
-}
-#rules h3 { margin: 0 0 14px 0; font-size: 20px; font-weight: 800; }
-#rules ol { margin: 0; padding: 0; list-style: none; counter-reset: r; }
-#rules li { position: relative; padding: 0 0 12px 38px; font-size: 15px; line-height: 1.4; color: #dbe3f0; counter-increment: r; }
-#rules li:before {
-    content: counter(r); position: absolute; left: 0; top: -2px; width: 26px; height: 26px; border-radius: 7px;
-    background: rgba(26,136,255,0.18); color: #46a2ff; font-weight: 800; font-size: 14px; text-align: center; line-height: 26px;
-}
-#links { margin-top: 6px; font-size: 14px; color: #92a2be; }
-#links b { color: #f2f6fc; }
+#tipRow { position: absolute; left: 5.7%; right: 5.7%; bottom: 19.5%; font-size: 1.3vw; line-height: 1.4; text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    -webkit-transition: opacity 0.5s ease; transition: opacity 0.5s ease; }
+#tipRow .label { display: inline-block; background: #0b0b0b; font: 400 1.25vw/1 "HN Anton", Impact, sans-serif; letter-spacing: 0.15vw; padding: 0.45vw 0.8vw; margin-right: 1vw;
+    -webkit-transform: skewX(-12deg); transform: skewX(-12deg); }
 
-/* Bottom: tip + progress */
-#bottom { position: absolute; left: 64px; right: 64px; bottom: 56px; }
-#tip {
-    margin-bottom: 22px; font-size: 17px; color: #dbe3f0; min-height: 24px;
-    -webkit-transition: opacity 0.5s ease; transition: opacity 0.5s ease;
-}
-#tip .label {
-    display: inline-block; background: #1a88ff; color: #fff; font-weight: 800; font-size: 12px; letter-spacing: 1.5px;
-    padding: 4px 9px; border-radius: 6px; margin-right: 12px; vertical-align: 2px;
-}
-#statusRow { overflow: hidden; margin-bottom: 10px; }
-#status { float: left; font-size: 18px; font-weight: 700; }
-#file { float: left; margin-left: 14px; font-size: 14px; color: #92a2be; line-height: 24px; max-width: 55%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-#percent { float: right; font-size: 18px; font-weight: 800; color: #46a2ff; }
-#bar { height: 10px; border-radius: 6px; background: rgba(31,46,74,0.9); overflow: hidden; position: relative; }
-#fill {
-    height: 100%; width: 0%; border-radius: 6px;
-    background: -webkit-linear-gradient(left, #1a88ff, #46a2ff); background: linear-gradient(to right, #1a88ff, #46a2ff);
-    -webkit-transition: width 0.4s ease; transition: width 0.4s ease;
-}
-#shine {
-    position: absolute; top: 0; bottom: 0; width: 120px; left: -120px;
-    background: -webkit-linear-gradient(left, rgba(255,255,255,0), rgba(255,255,255,0.25), rgba(255,255,255,0));
-    background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,0.25), rgba(255,255,255,0));
-    -webkit-animation: shine 2.2s ease-in-out infinite; animation: shine 2.2s ease-in-out infinite;
-}
-@-webkit-keyframes shine { from { left: -120px; } to { left: 100%; } }
-@keyframes shine { from { left: -120px; } to { left: 100%; } }
-#files { margin-top: 8px; font-size: 13px; color: #92a2be; }
+#dock { position: absolute; left: 5.7%; right: 5.7%; bottom: 6.5%; background: #0b0b0b; padding: 1.4vw 1.8vw; overflow: hidden; }
+.stat { float: left; margin-right: 3vw; font-size: 0.95vw; letter-spacing: 0.16vw; color: #9a9a9a; text-transform: uppercase; }
+.stat b { display: block; font: 400 2.1vw/1.15 "HN Anton", Impact, sans-serif; color: #fff; letter-spacing: 0.05vw; white-space: nowrap; }
+#progress { overflow: hidden; padding-top: 0.25vw; }
+#progress .t { overflow: hidden; font-size: 0.95vw; letter-spacing: 0.12vw; color: #9a9a9a; text-transform: uppercase; white-space: nowrap; }
+#progress .t .l { float: left; max-width: 80%; overflow: hidden; text-overflow: ellipsis; }
+#progress .t .r { float: right; color: #fff; }
+.tribar { position: relative; height: 0.75vw; margin-top: 0.6vw; background: #262626; overflow: hidden; }
+.tribar .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; overflow: hidden; -webkit-transition: width 0.4s ease; transition: width 0.4s ease; }
+.tribar .fill i { position: absolute; top: 0; bottom: 0; }
+/* the bar is green, then red, then blue as it fills: the colours sit at fixed places on the track */
+.tribar .g { left: 0; width: 55%; background: #1f9b4e; }
+.tribar .rd { left: 55%; width: 29%; background: #c9182b; }
+.tribar .bl { left: 84%; width: 16%; background: #1d5fd1; }
+#clockR { position: absolute; right: 5.7%; top: 3.2%; font-size: 1vw; letter-spacing: 0.2vw; text-transform: uppercase; text-shadow: 0 2px 6px rgba(0,0,0,0.4); }
 
-@media (max-height: 760px) {
-    #server .title { font-size: 48px; }
-    #rules { display: none; }
-}
-@media (max-width: 1200px) { #rules { display: none; } #server { width: 80%; } }
+/* ===== Winter lodge ========================================================================= */
+#winter { background: #0f2a22;
+    background: -webkit-radial-gradient(50% 0%, ellipse cover, #1d4a3c 0%, #0f2a22 60%, #0a1d18 100%);
+    background: radial-gradient(ellipse at 50% 0%, #1d4a3c 0%, #0f2a22 60%, #0a1d18 100%);
+    font-family: "HN Lora", Georgia, serif; font-weight: 400; color: #f6efe2; }
+#lights { position: absolute; left: -2%; right: -2%; top: 0; height: 12vh; }
+#lights .wire { position: absolute; left: 0; right: 0; top: -6vh; height: 15vh; border-bottom: 3px solid #1b1b1b; border-radius: 0 0 50% 50%; }
+#lights i { position: absolute; width: 1vw; height: 1.55vw; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    -webkit-animation: twinkle 2.4s ease-in-out infinite; animation: twinkle 2.4s ease-in-out infinite; }
+@-webkit-keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+#wKick { position: absolute; top: 23%; width: 100%; text-align: center; font-style: italic; font-size: 1.8vw; color: #e8cf9b; }
+#ribbon { position: absolute; left: 0; right: 0; top: 30.5%; height: 13.9vh; background: #a3202a; box-shadow: 0 0.6vw 0 #7d151d; }
+#ribbon h1 { margin: 0; text-align: center; font: 700 5.9vw/13.9vh "HN Lora", Georgia, serif; color: #fff3dc; white-space: nowrap; }
+#tag { position: absolute; left: 10.5%; top: 52%; width: 27%; background: #f6efe2; color: #2b1d14; padding: 1.8vw 2vw 1.6vw 4.4vw;
+    -webkit-transform: rotate(-3deg); transform: rotate(-3deg); font-size: 1.2vw; line-height: 1.6; box-shadow: 0 0.7vw 0 rgba(0,0,0,0.2); border-radius: 0.4vw; }
+#tag:before { content: ""; position: absolute; left: 1.3vw; top: 50%; width: 0.95vw; height: 0.95vw; margin-top: -0.47vw; border-radius: 50%; background: #0f2a22; }
+#tag h3 { margin: 0 0 0.3vw; font: 700 1.6vw "HN Lora", Georgia, serif; color: #a3202a; }
+#tag ol { margin: 0; padding-left: 1.3vw; }
+#wInfo { position: absolute; right: 10.5%; top: 54%; width: 34%; text-align: right; font-size: 1.45vw; line-height: 1.75; }
+#wInfo b { color: #e8cf9b; font-weight: 700; }
+#wTip { margin-top: 1vw; font-style: italic; font-size: 1.15vw; line-height: 1.5; color: #d9cdb6; -webkit-transition: opacity 0.5s ease; transition: opacity 0.5s ease; }
+#wFoot { position: absolute; left: 10.5%; right: 10.5%; bottom: 7.4%; }
+#wFoot .t { overflow: hidden; font-style: italic; font-size: 1.25vw; color: #e8cf9b; white-space: nowrap; }
+#wFoot .t .l { float: left; max-width: 85%; overflow: hidden; text-overflow: ellipsis; } #wFoot .t .r { float: right; }
+.candy { height: 0.85vw; border-radius: 0.5vw; background: #0a1d18; border: 2px solid #e8cf9b; margin-top: 0.6vw; overflow: hidden; }
+.candy .fill { height: 100%; width: 0; -webkit-transition: width 0.4s ease; transition: width 0.4s ease;
+    background: -webkit-repeating-linear-gradient(-45deg, #a3202a 0, #a3202a 16px, #f6efe2 16px, #f6efe2 32px);
+    background: repeating-linear-gradient(45deg, #a3202a 0, #a3202a 16px, #f6efe2 16px, #f6efe2 32px);
+    background-size: 45px 45px; -webkit-animation: stripes 1.2s linear infinite; animation: stripes 1.2s linear infinite; }
+@-webkit-keyframes stripes { from { background-position: 0 0; } to { background-position: 45px 0; } }
+@keyframes stripes { from { background-position: 0 0; } to { background-position: 45px 0; } }
+
+#bg, #bg2 { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; background-position: center; opacity: 0;
+    -webkit-transition: opacity 1.6s ease; transition: opacity 1.6s ease; }
+#bg.on, #bg2.on { opacity: 0.18; }
 </style>
 </head>
-<body>
+<body class="roles">
 <div id="bg"></div><div id="bg2"></div>
-<div id="shade"></div><div id="grid"></div><div id="glow"></div>
 
-<div id="brand"><div class="name" id="network">Hub<span>Net</span></div></div>
-<div id="clock"><div class="time" id="time">--:--</div><div class="date" id="date"></div></div>
-
-<div id="server">
-    <div class="kicker" id="kicker">Joining</div>
-    <div class="title" id="serverName">HubNet</div>
-    <div class="chips">
-        <div class="chip"><b>Map</b><span id="map">Loading</span></div>
-        <div class="chip"><b>Mode</b><span id="mode">-</span></div>
-        <div class="chip" id="slotsChip" style="display:none"><b>Slots</b><span id="slots"></span></div>
+<!-- Roles -->
+<div class="theme" id="roles">
+    <div class="panel p1"></div><div class="panel p2"></div><div class="panel p3"></div>
+    <div class="role r1"><h2>Innocent</h2><p id="r1"></p></div>
+    <div class="role r2"><h2>Traitor</h2><p id="r2"></p></div>
+    <div class="role r3"><h2 class="small">Detective</h2><p id="r3"></p></div>
+    <div id="clockR"><span data-b="time"></span></div>
+    <div id="question"><h1 id="question1">Which one are you?</h1><div class="sub"><span data-b="server">HubNet</span> &nbsp;·&nbsp; <span data-b="map">Loading</span></div></div>
+    <div id="tipRow"><span class="label" id="tipLabel">TIP</span><span id="tipText"></span></div>
+    <div id="dock">
+        <div class="stat">Map<b data-b="map">Loading</b></div>
+        <div class="stat" data-show="slots">Slots<b data-b="slots"></b></div>
+        <div id="progress">
+            <div class="t"><span class="l"><span data-b="status">Connecting</span> <span data-b="files"></span></span><span class="r" data-b="percent"></span></div>
+            <div class="tribar"><div class="fill" data-fill="1"><i class="g"></i><i class="rd"></i><i class="bl"></i></div></div>
+        </div>
     </div>
-    <div id="tagline"></div>
 </div>
 
-<div id="rules">
-    <h3>Server rules</h3>
-    <ol id="ruleList"></ol>
-    <div id="links"></div>
-</div>
-
-<div id="bottom">
-    <div id="tip"><span class="label">TIP</span><span id="tipText"></span></div>
-    <div id="statusRow"><div id="status">Connecting</div><div id="file"></div><div id="percent"></div></div>
-    <div id="bar"><div id="fill"></div><div id="shine"></div></div>
-    <div id="files"></div>
+<!-- Winter lodge -->
+<div class="theme" id="winter">
+    <div id="lights"><div class="wire"></div></div>
+    <div id="wKick">Season's greetings from</div>
+    <div id="ribbon"><h1 data-b="server">HubNet</h1></div>
+    <div id="tag"><h3>House rules</h3><ol id="wRules"></ol></div>
+    <div id="wInfo">Tonight's map <b data-b="map">Loading</b><br><span data-show="slots"><b data-b="slots"></b> places by the fire<br></span>Winter crates are dropping now
+        <div id="wTip"></div></div>
+    <div id="wFoot"><div class="t"><span class="l"><span data-b="wstatus">Warming up</span> <span data-b="files"></span></span><span class="r" data-b="percent"></span></div>
+        <div class="candy"><div class="fill" data-fill="1"></div></div></div>
 </div>
 
 <audio id="music" loop></audio>
@@ -156,11 +147,21 @@ body {
 (function () {
     var cfg = window.HUBNET_LOADING || {};
     function $(id) { return document.getElementById(id); }
-    function text(id, s) { $(id).innerHTML = ""; $(id).appendChild(document.createTextNode(s == null ? "" : String(s))); }
+    function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function setText(el, s) { el.innerHTML = ""; el.appendChild(document.createTextNode(s == null ? "" : String(s))); }
+    // every element marked data-b="name" shows the same value
+    function bind(name, s) { var els = document.querySelectorAll('[data-b="' + name + '"]'); for (var i = 0; i < els.length; i++) setText(els[i], s); }
+    function show(name, on) { var els = document.querySelectorAll('[data-show="' + name + '"]'); for (var i = 0; i < els.length; i++) els[i].style.display = on ? "" : "none"; }
     function param(name) {
         var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(window.location.search);
         return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
     }
+
+    // Which look: ?theme= wins, then config ("auto" = winter in December, roles otherwise)
+    var theme = param("theme") || cfg.theme || "auto";
+    if (theme === "auto") theme = new Date().getMonth() === 11 ? "winter" : "roles";
+    if (theme !== "winter") theme = "roles";
+    document.body.className = theme;
 
     // "ttt_rooftops_2016_v1" -> "Rooftops 2016"
     function prettyMap(map) {
@@ -168,48 +169,60 @@ body {
         n = n.replace(/_(v|b|a|rc|beta|alpha|final|fix)\d*[a-z]?$/i, "").replace(/_/g, " ");
         return n.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }) || map;
     }
-    var MODES = { terrortown: "Trouble in Terrorist Town", sandbox: "Sandbox", darkrp: "DarkRP", minigames: "Minigames", hubnet: "Hub" };
+    // "HubNet TTT | Fully Custom | ..." -> "HubNet TTT"
+    function shortName(s) { return String(s || "").split("|")[0].replace(/^\s+|\s+$/g, "") || cfg.network || "HubNet"; }
 
-    // Network name, with the last 3 letters in blue (HubNet -> Hub + Net)
-    var net = cfg.network || "HubNet";
-    $("network").innerHTML = "";
-    $("network").appendChild(document.createTextNode(net.slice(0, -3)));
-    var span = document.createElement("span"); span.appendChild(document.createTextNode(net.slice(-3)));
-    $("network").appendChild(span);
-    text("tagline", cfg.tagline || "");
+    // Static text
+    var R = cfg.roles || {};
+    setText($("r1"), R.innocent || "Survive. Find the bodies. Work out who's lying.");
+    setText($("r2"), R.traitor || "Blend in. Buy your gear. Take them out quietly.");
+    setText($("r3"), R.detective || "Search the bodies. Your word carries weight.");
+    if (cfg.question) setText($("question1"), cfg.question);
+    bind("server", cfg.network || "HubNet");
+    show("slots", false);
 
-    // Rules + links
     var rules = cfg.rules || [];
-    for (var i = 0; i < rules.length; i++) {
-        var li = document.createElement("li"); li.appendChild(document.createTextNode(rules[i])); $("ruleList").appendChild(li);
-    }
-    var links = [];
-    if (cfg.discord) links.push("Discord: <b>" + cfg.discord.replace(/</g, "") + "</b>");
-    if (cfg.website) links.push("Web: <b>" + cfg.website.replace(/</g, "") + "</b>");
-    $("links").innerHTML = links.join(" &nbsp;·&nbsp; ");
-    if (!rules.length) $("rules").style.display = "none";
+    for (var i = 0; i < rules.length; i++) { var li = document.createElement("li"); setText(li, rules[i]); $("wRules").appendChild(li); }
+    if (!rules.length) $("tag").style.display = "none";
 
-    // Clock
-    var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-    var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-    function pad(n) { return n < 10 ? "0" + n : "" + n; }
-    function tick() {
-        var d = new Date();
-        text("time", pad(d.getHours()) + ":" + pad(d.getMinutes()));
-        text("date", DAYS[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()]);
+    // Fairy lights across the top
+    var COLS = ["#ff4d4d", "#ffd447", "#4dd27a", "#4db8ff"];
+    for (i = 0; i < 15; i++) {
+        var b = document.createElement("i"), x = (i + 0.5) / 15;
+        b.style.left = (x * 100) + "%";
+        b.style.top = (Math.sin(x * Math.PI) * 6.5 + 1.2) + "vh";
+        b.style.background = COLS[i % 4];
+        b.style.boxShadow = "0 0 1.2vw " + COLS[i % 4];
+        b.style.webkitAnimationDelay = b.style.animationDelay = (-(i * 0.7) % 2.4) + "s";
+        $("lights").appendChild(b);
     }
+
+    // Clock (roles corner)
+    function pad(n) { return n < 10 ? "0" + n : "" + n; }
+    function tick() { var d = new Date(); bind("time", pad(d.getHours()) + ":" + pad(d.getMinutes())); }
     tick(); setInterval(tick, 5000);
 
-    // Tips
-    var tips = cfg.tips || [], tipIdx = Math.floor(Math.random() * Math.max(tips.length, 1));
-    function nextTip() {
-        if (!tips.length) { $("tip").style.display = "none"; return; }
-        $("tip").style.opacity = 0;
-        setTimeout(function () { text("tipText", tips[tipIdx % tips.length]); tipIdx++; $("tip").style.opacity = 1; }, 450);
+    // Tips and rules take turns along the bottom
+    var lines = [], tips = cfg.tips || [];
+    for (i = 0; i < tips.length; i++) lines.push(["TIP", tips[i]]);
+    for (i = 0; i < rules.length; i++) lines.push(["RULE " + (i + 1), rules[i]]);
+    // shuffle tips in among the rules so both come up early
+    lines.sort(function () { return Math.random() - 0.5; });
+    var li2 = 0;
+    function nextLine() {
+        if (!lines.length) { $("tipRow").style.display = "none"; return; }
+        $("tipRow").style.opacity = 0; $("wTip").style.opacity = 0;
+        setTimeout(function () {
+            var l = lines[li2 % lines.length]; li2++;
+            setText($("tipLabel"), l[0]); setText($("tipText"), l[1]);
+            var t = tips.length ? tips[li2 % tips.length] : "";
+            setText($("wTip"), t);
+            $("tipRow").style.opacity = 1; $("wTip").style.opacity = 1;
+        }, 450);
     }
-    nextTip(); setInterval(nextTip, 7000);
+    nextLine(); setInterval(nextLine, 7000);
 
-    // Backgrounds (cross-fade between two layers)
+    // Backgrounds: faint map pictures behind everything (config.js), cross-faded
     var bgs = [], bgIdx = 0, front = $("bg"), back = $("bg2");
     function setBackgrounds(map) {
         var mapImg = cfg.mapImages && map && cfg.mapImages[map];
@@ -224,42 +237,52 @@ body {
     }
     setInterval(function () { if (bgs.length > 1) showBg(); }, 12000);
 
-    // Map from the URL (sv_loadingurl "...?map=%m") until GMod tells us
     var urlMap = param("map");
-    if (urlMap) { text("map", prettyMap(urlMap)); setBackgrounds(urlMap); } else { setBackgrounds(""); }
+    if (urlMap) bind("map", prettyMap(urlMap));
+    setBackgrounds(urlMap);
 
     // Progress
     var total = 0, needed = 0, status = "Connecting";
+    var STATUS = [
+        [/retrieving server info/i, "Getting server info", "Knocking on the door"],
+        [/mounting addons/i, "Mounting addons", "Unpacking the decorations"],
+        [/workshop complete|downloading/i, "Downloading content", "Wrapping your presents"],
+        [/sending client info/i, "Sending your info", "Hanging up your coat"],
+        [/client info sent/i, "Waiting for the server", "Finding you a seat"],
+        [/starting lua/i, "Starting up", "Lighting the fire"],
+        [/lua/i, "Loading scripts", "Lighting the fire"],
+        [/parsing game info|loading map|precach/i, "Loading the map", "Opening the door"],
+    ];
+    function friendly(s, winter) {
+        for (var i = 0; i < STATUS.length; i++) if (STATUS[i][0].test(s)) return STATUS[i][winter ? 2 : 1];
+        return s;
+    }
     function draw() {
         var done = total > 0 ? Math.max(0, total - needed) : 0;
         var pct = total > 0 ? Math.round(done / total * 100) : 0;
         if (/sending client info|client info sent|starting lua|lua/i.test(status) && total === 0) pct = 90;
-        $("fill").style.width = pct + "%";
-        text("percent", total > 0 || pct ? pct + "%" : "");
-        text("files", total > 0 ? done + " of " + total + " files" : "");
+        var fills = document.querySelectorAll("[data-fill]");
+        for (var i = 0; i < fills.length; i++) fills[i].style.width = pct + "%";
+        bind("percent", total > 0 || pct ? pct + "%" : "");
+        bind("files", total > 0 ? "· " + done + " / " + total : "");
     }
-    var STATUS = [
-        [/retrieving server info/i, "Getting server info"],
-        [/mounting addons/i, "Mounting addons"],
-        [/workshop complete|downloading/i, "Downloading content"],
-        [/sending client info/i, "Sending your info"],
-        [/client info sent/i, "Waiting for the server"],
-        [/starting lua/i, "Starting up"],
-        [/lua/i, "Loading scripts"],
-        [/parsing game info|loading map|precach/i, "Loading the map"],
-    ];
-    function friendly(s) {
-        for (var i = 0; i < STATUS.length; i++) if (STATUS[i][0].test(s)) return STATUS[i][1];
-        return s;
+    function setStatus(s) { bind("status", friendly(s, false)); bind("wstatus", friendly(s, true)); }
+    // The roles bar keeps its colours in place as it grows: size each colour block to the track
+    function sizeTribar() {
+        var bars = document.querySelectorAll(".tribar");
+        for (var i = 0; i < bars.length; i++) {
+            var w = bars[i].offsetWidth, parts = bars[i].getElementsByTagName("i");
+            var spans = [[0, 0.55], [0.55, 0.29], [0.84, 0.16]];
+            for (var k = 0; k < parts.length; k++) { parts[k].style.left = (spans[k][0] * w) + "px"; parts[k].style.width = (spans[k][1] * w) + "px"; }
+        }
     }
+    sizeTribar(); window.onresize = sizeTribar;
 
     // GMod calls these -------------------------------------------------------------------------
     window.GameDetails = function (servername, serverurl, mapname, maxplayers, steamid, gamemode, volume, language) {
-        text("serverName", servername || net);
-        text("kicker", "Joining");
-        text("map", prettyMap(mapname));
-        text("mode", MODES[String(gamemode).toLowerCase()] || gamemode || "-");
-        if (maxplayers) { text("slots", maxplayers); $("slotsChip").style.display = ""; }
+        bind("server", shortName(servername));
+        bind("map", prettyMap(mapname));
+        if (maxplayers) { bind("slots", maxplayers); show("slots", true); }
         setBackgrounds(mapname);
         if (cfg.music && volume > 0) {
             var a = $("music"); a.src = cfg.music; a.volume = Math.min(1, volume) * 0.6;
@@ -268,42 +291,35 @@ body {
     };
     window.SetFilesTotal = function (n) { total = n; draw(); };
     window.SetFilesNeeded = function (n) { needed = n; draw(); };
-    window.DownloadingFile = function (f) {
-        text("status", "Downloading content");
-        text("file", String(f || "").split("/").pop());
-    };
-    window.SetStatusChanged = function (s) {
-        status = s || "";
-        text("status", friendly(status));
-        if (!/download/i.test(status)) text("file", "");
-        draw();
-    };
+    window.DownloadingFile = function (f) { status = "downloading"; setStatus(status); };
+    window.SetStatusChanged = function (s) { status = s || ""; setStatus(status); draw(); };
 
     // Preview in a normal browser: ?demo=1 fakes a join.
     if (param("demo")) {
-        GameDetails("HubNet | Custom TTT | Fresh maps, custom shop", "", param("map") || "ttt_rooftops_2016_v1", 24, "", "terrortown", 0, "en");
-        SetFilesTotal(240); var left = 240;
+        GameDetails("HubNet TTT | Fully Custom | Classic Guns | Crates | Cosmetics", "", param("map") || "ttt_minecraft_haven", 24, "", "terrortown", 0, "en");
+        SetFilesTotal(504); var left = 504;
+        var stop = param("stop") ? parseInt(param("stop"), 10) : 0;
         var iv = setInterval(function () {
-            left = Math.max(0, left - 7); SetFilesNeeded(left);
-            DownloadingFile("materials/models/player/hubnet/skin_" + left + ".vtf");
-            if (!left) { clearInterval(iv); SetStatusChanged("Sending client info..."); }
-        }, 250);
+            left = Math.max(stop, left - 9); SetFilesNeeded(left);
+            DownloadingFile("materials/hubnet/x.png");
+            if (left === stop) { clearInterval(iv); if (!stop) SetStatusChanged("Sending client info..."); }
+        }, 120);
     }
 })();
 </script>
-<!-- December: gentle snowfall. Plain old JavaScript so it runs in the game's built-in browser. -->
+<!-- Snowfall: always on the winter look; on the roles look only if config.js says snow: true -->
 <script>
 (function () {
     var cfg = window.HUBNET_LOADING || {};
     if (cfg.snow === false) { return; }
-    if (cfg.snow !== true && new Date().getUTCMonth() !== 11) { return; }
+    if (document.body.className !== "winter" && cfg.snow !== true) { return; }
     var layer = document.createElement("div");
     layer.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:5";
     document.body.appendChild(layer);
     var flakes = [], W = window.innerWidth, H = window.innerHeight, i;
     for (i = 0; i < 70; i++) {
         var r = 2 + Math.random() * 4, el = document.createElement("div");
-        el.style.cssText = "position:absolute;border-radius:50%;background:#eef3ff;width:" + r + "px;height:" + r + "px;opacity:" + (0.25 + r / 12);
+        el.style.cssText = "position:absolute;border-radius:50%;background:#fff;width:" + r + "px;height:" + r + "px;opacity:" + (0.25 + r / 12);
         layer.appendChild(el);
         flakes.push({ el: el, x: Math.random() * W, y: Math.random() * H, v: 20 + r * 12, p: Math.random() * 6.28 });
     }
