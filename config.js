@@ -28,15 +28,18 @@ var HUBNET_LOADING = {
         "Start a chat message with @ to message staff privately.",
         "Change your crosshair in F4 > Settings > Crosshair.",
         "Daily rewards and the season pass reset on time, so check back.",
+        "Crates drop at the end of rounds you play. Some are collection crates: see them in F4 > Collections.",
+        "Ten collection skins of one grade trade up for one of the next grade (F4 > Inventory > Trade up).",
+        "Press G with a gun out to inspect its skin.",
     ],
 
     // Short rules list shown on the right.
     rules: [
-        "Be respectful. No harassment, hate speech or slurs.",
-        "No cheating, exploiting or scripts.",
-        "No RDM. Have a good reason before you kill.",
-        "KOS needs a reason. No ghosting when dead.",
-        "Staff decisions are final in game.",
+        "Respect others. Trash talk is fine; stop if you're asked to.",
+        "No slurs, spam, politics or advertising.",
+        "No RDM or random damage. A KOS needs a valid reason.",
+        "No ghosting when you're dead.",
+        "No hacking or exploiting. Staff have the final word.",
     ],
 
     // Snowfall. Always on the winter look; true = also on the roles look, false = never.
