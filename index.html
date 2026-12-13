@@ -88,6 +88,7 @@ body.roles #roles, body.winter #winter { display: block; }
 #wKick { position: absolute; top: 23%; width: 100%; text-align: center; font-style: italic; font-size: 1.8vw; color: #e8cf9b; }
 #ribbon { position: absolute; left: 0; right: 0; top: 30.5%; height: 13.9vh; background: #a3202a; box-shadow: 0 0.6vw 0 #7d151d; }
 #ribbon h1 { margin: 0; text-align: center; font: 700 5.9vw/13.9vh "HN Lora", Georgia, serif; color: #fff3dc; white-space: nowrap; }
+#tag .more { margin: 0.5vw 0 0; font-size: 0.85em; opacity: 0.75; font-style: italic; }
 #tag { position: absolute; left: 10.5%; top: 50%; width: 30%; background: #f6efe2; color: #2b1d14; padding: 1.4vw 2vw 1.3vw 4.4vw;
     -webkit-transform: rotate(-3deg); transform: rotate(-3deg); font-size: 1.05vw; line-height: 1.45; box-shadow: 0 0.7vw 0 rgba(0,0,0,0.2); border-radius: 0.4vw; }
 #tag:before { content: ""; position: absolute; left: 1.3vw; top: 50%; width: 0.95vw; height: 0.95vw; margin-top: -0.47vw; border-radius: 50%; background: #0f2a22; }
@@ -139,7 +140,7 @@ body.roles #roles, body.winter #winter { display: block; }
     <div id="decor"></div>
     <div id="wKick">Season's greetings from</div>
     <div id="ribbon"><h1 data-b="server">HubNet</h1></div>
-    <div id="tag"><h3>House rules</h3><ol id="wRules"></ol></div>
+    <div id="tag"><h3>House rules</h3><ol id="wRules"></ol><p class="more">The full list: type <b>/rules</b> in game.</p></div>
     <div id="wInfo">Tonight's map <b data-b="map">Loading</b><br><span data-show="slots"><b data-b="slots"></b> places by the fire<br></span>Winter crates are dropping now
         <div id="wTip"></div></div>
     <div id="wFoot"><div class="t"><span class="l"><span data-b="wstatus">Warming up</span> <span data-b="files"></span></span><span class="r" data-b="percent"></span></div>

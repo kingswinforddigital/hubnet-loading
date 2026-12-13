@@ -35,11 +35,12 @@ var HUBNET_LOADING = {
 
     // Short rules list shown on the right.
     rules: [
-        "Respect others. Trash talk is fine; stop if you're asked to.",
+        "Respect others. Trash talk is fine; stop if asked.",
         "No slurs, spam, politics or advertising.",
-        "No RDM or random damage. A KOS needs a valid reason.",
-        "No ghosting when you're dead.",
-        "No hacking or exploiting. Staff have the final word.",
+        "No RDM. Every kill and KOS needs a valid reason.",
+        "No ghosting. The dead don't tell the living anything.",
+        "No hacking or exploiting. Report exploits instead.",
+        "Staff have the final word. Appeal, don't argue.",
     ],
 
     // Snowfall. Always on the winter look; true = also on the roles look, false = never.
