@@ -83,9 +83,6 @@ body.roles #roles, body.winter #winter { display: block; }
 .sway { -webkit-animation: sway 4.5s ease-in-out infinite; animation: sway 4.5s ease-in-out infinite; }
 @-webkit-keyframes sway { 0%, 100% { -webkit-transform: rotate(-4deg); } 50% { -webkit-transform: rotate(4deg); } }
 @keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-#hatLogo { position: absolute; left: 2.6%; top: 13vh; width: 7.2vw; height: 7.2vw; z-index: 4; }
-#hatLogo img { width: 100%; height: 100%; border-radius: 22%; box-shadow: 0 0.5vw 1.6vw rgba(0,0,0,0.45); }
-#hatLogo svg { position: absolute; left: -12%; top: -46%; width: 104%; }
 .spark { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #ffd970; box-shadow: 0 0 8px #ffcc4d;
     -webkit-transition: opacity 1.4s ease-out, -webkit-transform 1.4s ease-out; transition: opacity 1.4s ease-out, transform 1.4s ease-out; }
 #wKick { position: absolute; top: 23%; width: 100%; text-align: center; font-style: italic; font-size: 1.8vw; color: #e8cf9b; }
@@ -140,7 +137,6 @@ body.roles #roles, body.winter #winter { display: block; }
 <!-- Winter lodge -->
 <div class="theme" id="winter">
     <div id="decor"></div>
-    <div id="hatLogo"><img src="discord/logo.png" alt=""></div>
     <div id="wKick">Season's greetings from</div>
     <div id="ribbon"><h1 data-b="server">HubNet</h1></div>
     <div id="tag"><h3>House rules</h3><ol id="wRules"></ol></div>
@@ -310,7 +306,7 @@ body.roles #roles, body.winter #winter { display: block; }
      Drawn in SVG at the window's real size (redrawn when it changes), plain ES5 for GMod's browser. -->
 <script>
 (function () {
-    if (document.body.className !== "winter") { document.getElementById("hatLogo").style.display = "none"; return; }
+    if (document.body.className !== "winter") return;
     var NS = "http://www.w3.org/2000/svg";
     var decor = document.getElementById("decor");
     function el(name, attrs, parent) {
@@ -497,15 +493,6 @@ body.roles #roles, body.winter #winter { display: block; }
     draw();
     var resizeT;
     window.addEventListener("resize", function () { clearTimeout(resizeT); resizeT = setTimeout(draw, 200); });
-
-    // the logo's Santa hat
-    (function () {
-        var hs = el("svg", { viewBox: "0 0 120 90" }, document.getElementById("hatLogo"));
-        var d = el("defs", {}, hs);
-        el("path", { d: "M14,72 Q20,26 62,14 Q96,6 108,34 Q100,30 92,34 Q74,44 98,72 Z", fill: radial(d, [[0, "#ff4b4b"], [1, "#b0101b"]], "40%", "30%") }, hs);
-        el("rect", { x: 6, y: 64, width: 100, height: 20, rx: 10, fill: "#f7f7f2", stroke: "#d9dee6", "stroke-width": 1.5 }, hs);
-        el("circle", { cx: 108, cy: 38, r: 10, fill: "#f7f7f2", stroke: "#d9dee6", "stroke-width": 1.5 }, hs);
-    })();
 
     // swaying baubles, and the sleigh every so often with a trail of sparks
     var flyStart = new Date().getTime() + 2500, FLY = 13000, EVERY = 30000, lastSpark = 0;
