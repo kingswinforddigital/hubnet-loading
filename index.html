@@ -455,49 +455,88 @@ body.roles #roles, body.winter #winter { display: block; }
         el("path", { d: "M0," + (ledge * 0.35) + " L" + W + "," + (ledge * 0.35), stroke: "#ffffff", "stroke-width": ledge * 0.5, opacity: 0.6 }, svg);
 
         // Santa's sleigh, drawn once at its own size, flown across by the timer below
-        sleighSize = Math.max(220, W * 0.2);
-        sleigh = el("svg", { width: sleighSize, height: sleighSize * 0.32, viewBox: "0 0 300 96" }, decor);
+        sleighSize = Math.max(260, W * 0.26);
+        sleigh = el("svg", { width: sleighSize, height: sleighSize * 190 / 600, viewBox: "0 0 600 190" }, decor);
         sleigh.style.position = "absolute";
         sleigh.style.webkitFilter = sleigh.style.filter = "drop-shadow(0 0 3px rgba(255,244,210,0.55)) drop-shadow(0 0 10px rgba(255,244,210,0.25))";
         sleigh.style.left = "-1000px";
         drawSleigh(sleigh);
     }
 
-    // a silhouette against the moon: Santa in his sleigh, three reindeer at a gallop
-    function drawSleigh(s) {
-        var ink = "#081510";
-        var g = el("g", { fill: ink, stroke: ink, "stroke-linecap": "round", "stroke-linejoin": "round" }, s);
-        // runner and sleigh body
-        el("path", { d: "M6,74 Q2,86 14,86 L84,86 Q94,86 96,78", fill: "none", "stroke-width": 3 }, g);
-        el("path", { d: "M18,82 L22,72 M70,82 L72,72", fill: "none", "stroke-width": 2.5 }, g);
-        el("path", { d: "M10,46 Q8,72 22,72 L74,72 Q88,72 92,56 L96,48 Q90,52 84,52 L30,54 Q24,40 10,46 Z", "stroke-width": 1 }, g);
-        // the sack and Santa
-        el("path", { d: "M18,50 Q14,30 26,24 Q36,22 38,34 Q40,46 34,52 Z", "stroke-width": 1 }, g);
-        el("path", { d: "M44,52 Q42,36 52,32 Q62,32 64,44 L66,52 Z", "stroke-width": 1 }, g);
-        el("circle", { cx: 56, cy: 26, r: 6.5, "stroke-width": 1 }, g);
-        el("path", { d: "M50,24 Q56,10 66,14 Q62,18 63,24 Z", "stroke-width": 1 }, g);
-        el("circle", { cx: 67, cy: 13, r: 2.6, "stroke-width": 1 }, g);
-        el("path", { d: "M64,40 L104,48", fill: "none", "stroke-width": 1.4 }, g); // the reins
-        // reindeer
-        for (var r = 0; r < 3; r++) {
-            var ox = 120 + r * 60, oy = 46 - r * 6, up = r % 2 === 0;
-            el("path", { d: "M" + (ox - 52) + "," + (oy + 4) + " L" + (ox - 8) + "," + (oy + 2), fill: "none", "stroke-width": 1.2 }, g);
-            el("ellipse", { cx: ox, cy: oy, rx: 15, ry: 7, "stroke-width": 1 }, g);
-            el("path", { d: "M" + (ox + 10) + "," + (oy - 3) + " L" + (ox + 18) + "," + (oy - 15), fill: "none", "stroke-width": 6 }, g);
-            el("ellipse", { cx: ox + 22, cy: oy - 17, rx: 6, ry: 3.6, transform: "rotate(18 " + (ox + 22) + " " + (oy - 17) + ")", "stroke-width": 1 }, g);
-            el("path", { d: "M" + (ox + 17) + "," + (oy - 19) + " L" + (ox + 13) + "," + (oy - 30) + " M" + (ox + 14) + "," + (oy - 25) + " L" + (ox + 8) + "," + (oy - 28) +
-                " M" + (ox + 19) + "," + (oy - 20) + " L" + (ox + 20) + "," + (oy - 31) + " M" + (ox + 20) + "," + (oy - 26) + " L" + (ox + 25) + "," + (oy - 30), fill: "none", "stroke-width": 1.6 }, g);
-            // legs at a gallop: front pair reaching forward, back pair kicking out
-            var f = up ? 1 : -1;
-            el("path", { d: "M" + (ox + 9) + "," + (oy + 4) + " L" + (ox + 18) + "," + (oy + 12 + f * 2) + " L" + (ox + 24) + "," + (oy + 10) +
-                " M" + (ox + 5) + "," + (oy + 5) + " L" + (ox + 12) + "," + (oy + 15) + " L" + (ox + 17) + "," + (oy + 16) +
-                " M" + (ox - 9) + "," + (oy + 4) + " L" + (ox - 18) + "," + (oy + 12) + " L" + (ox - 26) + "," + (oy + 11 - f * 2) +
-                " M" + (ox - 5) + "," + (oy + 5) + " L" + (ox - 11) + "," + (oy + 15) + " L" + (ox - 18) + "," + (oy + 18), fill: "none", "stroke-width": 2.2 }, g);
-            el("path", { d: "M" + (ox - 14) + "," + (oy - 3) + " L" + (ox - 19) + "," + (oy - 7), fill: "none", "stroke-width": 2.5 }, g);
+    // a silhouette against the moon: Santa in his sleigh, three reindeer in a flying leap
+    function drawSleighArt(svg, ink) {
+        var g = el("g", { fill: ink, stroke: ink, "stroke-linecap": "round", "stroke-linejoin": "round" }, svg);
+        function path(d, extra) { var a = { d: d }; for (var k in extra) a[k] = extra[k]; return el("path", a, g); }
+        function leg(pts, w) { // a leg as a tapering stroke through joints
+            path("M" + pts.join(" L"), { fill: "none", "stroke-width": w });
         }
+        // ---- reindeer: body centred at (x, y), facing right, flying gallop; phase flips the legs
+        function deer(x, y, s, phase) {
+            var dg = el("g", { transform: "translate(" + x + "," + y + ") scale(" + s + ")" }, g);
+            function p(d, extra) { var a = { d: d }; for (var k in extra) a[k] = extra[k]; return el("path", a, dg); }
+            // torso, neck and head in one shape: deep chest, arched neck, long muzzle
+            p("M-36,-2 C-34,-12 -20,-15 -2,-14 C12,-13 22,-15 28,-19 C33,-24 36,-32 41,-38" +
+              " C44,-42 49,-45 54,-45 C58,-45 60,-43 62,-41 C66,-39 71,-37 75,-35 C78,-34 78,-30 75,-29" +
+              " C70,-28 65,-29 61,-29 C57,-26 52,-22 48,-16 C45,-10 43,-2 40,4 C36,11 28,14 18,14" +
+              " C4,15 -12,14 -24,11 C-32,9 -38,5 -36,-2 Z", { "stroke-width": 1 });
+            // haunch and shoulder
+            p("M-36,-6 C-28,-7 -20,0 -21,8 C-23,16 -32,19 -40,14 C-44,8 -42,-1 -36,-6 Z", { "stroke-width": 1 });
+            p("M26,-8 C34,-8 40,0 38,8 C36,14 28,16 22,12 C18,6 20,-4 26,-8 Z", { "stroke-width": 1 });
+            // ear and tail
+            p("M53,-44 C49,-51 44,-53 41,-52 C44,-49 47,-45 51,-41 Z", { "stroke-width": 1 });
+            p("M-37,-4 C-43,-10 -48,-10 -50,-7 C-46,-5 -42,-2 -38,1 Z", { "stroke-width": 1 });
+            // antlers: two beams swept back, each with tines
+            p("M55,-45 C54,-55 49,-63 43,-68 M50,-57 C54,-61 55,-66 54,-71 M46,-64 C43,-67 39,-68 36,-67" +
+              " M58,-45 C60,-54 65,-59 71,-62 M63,-55 C63,-61 61,-65 58,-68 M67,-59 C71,-61 73,-65 73,-69",
+              { fill: "none", "stroke-width": 2.4 });
+            // legs as tapered shapes, flying pose: front pair reaching forward, hind pair stretched back
+            function taper(pts, w0, w1) {
+                var left = [], right = [], n = pts.length;
+                for (var k = 0; k < n; k++) {
+                    var a0 = pts[Math.max(0, k - 1)], a1 = pts[Math.min(n - 1, k + 1)];
+                    var dx = a1[0] - a0[0], dy = a1[1] - a0[1], len = Math.sqrt(dx * dx + dy * dy) || 1;
+                    var w = (w0 + (w1 - w0) * k / (n - 1)) / 2, nx = -dy / len * w, ny = dx / len * w;
+                    left.push((pts[k][0] + nx).toFixed(1) + "," + (pts[k][1] + ny).toFixed(1));
+                    right.unshift((pts[k][0] - nx).toFixed(1) + "," + (pts[k][1] - ny).toFixed(1));
+                }
+                p("M" + left.join(" L") + " L" + right.join(" L") + " Z", { "stroke-width": 1.2 });
+            }
+            var a = phase ? 2 : -2;
+            taper([[30, 4], [42, 10], [54, 8 + a], [64, 10 + a]], 9, 2.6);
+            taper([[22, 8], [34, 16], [46, 18 - a], [55, 22 - a]], 8, 2.4);
+            taper([[-30, 4], [-44, 12], [-58, 12 - a], [-68, 15 - a]], 10, 2.6);
+            taper([[-22, 8], [-34, 18], [-48, 22 + a], [-56, 27 + a]], 9, 2.4);
+            return dg;
+        }
+        // reins and traces
+        path("M134,88 C190,96 214,100 280,96 C320,94 350,90 398,88 C430,86 470,82 516,82", { fill: "none", "stroke-width": 1.5 });
+        var deers = [deer(256, 110, 0.82, false), deer(374, 102, 0.82, true), deer(492, 94, 0.82, false)];
+        // ---- sleigh: the body with a curled front, sitting on a runner with a curl at the front
+        path("M18,104 C14,90 18,74 32,70 L46,70 C46,82 52,92 64,94 L118,94 C130,94 136,86 140,76" +
+             " C144,66 154,60 162,64 C170,68 168,78 160,80 C154,82 150,78 152,74 C150,84 146,98 136,108" +
+             " C126,118 110,122 90,122 L44,122 C30,122 20,116 18,104 Z", { "stroke-width": 1 });
+        // runner
+        path("M10,138 L140,138 C156,138 166,130 166,120 C166,112 158,110 154,116", { fill: "none", "stroke-width": 4.5 });
+        path("M40,122 L36,138 M100,122 L104,138", { fill: "none", "stroke-width": 4 });
+        // the sack, tied at the top
+        path("M14,72 C4,58 6,38 22,30 C32,26 42,30 46,40 C50,50 48,62 42,72 Z", { "stroke-width": 1 });
+        path("M20,31 C22,24 28,22 32,26 C34,22 40,22 40,28", { fill: "none", "stroke-width": 2.4 });
+        // Santa: body, arm out to the reins, head, beard, hat flopping back with its bobble
+        path("M58,94 C54,80 58,62 72,56 C84,52 96,58 100,70 C104,80 104,88 102,94 Z", { "stroke-width": 1 });
+        path("M94,66 C106,70 118,76 132,84 C136,86 136,92 131,92 C118,90 104,84 92,80 Z", { "stroke-width": 1 });
+        el("circle", { cx: 84, cy: 46, r: 11 }, g);
+        path("M88,52 C97,52 101,59 98,68 C93,65 87,61 83,56 Z", { "stroke-width": 1 }); // beard
+        // hat: a dome on the head whose tip flops back, with a bobble
+        path("M71,43 C70,33 78,26 89,27 C96,28 98,35 97,43 Z", { "stroke-width": 1 });
+        path("M88,27 C80,20 68,21 62,30 C60,34 60,38 61,41 L65,40 C65,35 68,30 74,30 C78,30 81,31 84,33 Z", { "stroke-width": 1 });
+        el("circle", { cx: 62, cy: 43, r: 4.6 }, g);
+        return deers;
+    }
+    function drawSleigh(s) {
+        drawSleighArt(s, "#081510");
         // Rudolph's nose on the lead reindeer
-        el("circle", { cx: 120 + 2 * 60 + 28, cy: 46 - 12 - 15, r: 2.6, fill: "#ff3b3b", stroke: "none" }, s);
-        el("circle", { cx: 120 + 2 * 60 + 28, cy: 46 - 12 - 15, r: 6, fill: "#ff3b3b", stroke: "none", opacity: 0.3 }, s);
+        el("circle", { cx: 555, cy: 68, r: 7, fill: "#ff3b3b", stroke: "none", opacity: 0.3 }, s);
+        el("circle", { cx: 555, cy: 68, r: 2.8, fill: "#ff3b3b", stroke: "none" }, s);
     }
 
     var sleigh, sleighSize;
@@ -518,7 +557,7 @@ body.roles #roles, body.winter #winter { display: block; }
         if (!sleigh) return;
         if (t < 0 || t > 1) { sleigh.style.left = "-1000px"; return; }
         var x = -sleighSize + t * (W + sleighSize * 1.3);
-        var y = H * (0.2 - 0.07 * t) + Math.sin(t * 9) * H * 0.008;
+        var y = H * (0.2 - 0.07 * t) - sleighSize * 0.08 + Math.sin(t * 9) * H * 0.008; // (its middle on the line, across the moon)
         sleigh.style.left = x + "px";
         sleigh.style.top = y + "px";
         if (now - lastSpark > 45) {
