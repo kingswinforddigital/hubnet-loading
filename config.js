@@ -22,7 +22,7 @@ var HUBNET_LOADING = {
     tips: [
         "Press F4 to open the HubNet menu: shop, loadout, season pass and more.",
         "Tap H to play your quick taunt. Hold H for the taunt wheel.",
-        "Type !rtv to ask for a map vote.",
+        "Type /rtv to ask for a map vote.",
         "Crates, cosmetics and your loadout follow you across every HubNet server.",
         "Spotted a rule breaker? Report them from the scoreboard (Tab).",
         "Start a chat message with @ to message staff privately.",
