@@ -73,17 +73,26 @@ body.roles #roles, body.winter #winter { display: block; }
     background: -webkit-radial-gradient(50% 0%, ellipse cover, #1d4a3c 0%, #0f2a22 60%, #0a1d18 100%);
     background: radial-gradient(ellipse at 50% 0%, #1d4a3c 0%, #0f2a22 60%, #0a1d18 100%);
     font-family: "HN Lora", Georgia, serif; font-weight: 400; color: #f6efe2; }
-#lights { position: absolute; left: -2%; right: -2%; top: 0; height: 12vh; }
-#lights .wire { position: absolute; left: 0; right: 0; top: -6vh; height: 15vh; border-bottom: 3px solid #1b1b1b; border-radius: 0 0 50% 50%; }
-#lights i { position: absolute; width: 1vw; height: 1.55vw; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-    -webkit-animation: twinkle 2.4s ease-in-out infinite; animation: twinkle 2.4s ease-in-out infinite; }
-@-webkit-keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+/* decorations (drawn by the script further down): snowy ledge + icicles, a light string in swags with
+   every bulb on the wire, baubles swaying on strings, Santa's sleigh flying over now and then */
+#decor { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+#decor svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.bulb { -webkit-animation: twinkle 2.6s ease-in-out infinite; animation: twinkle 2.6s ease-in-out infinite; }
+@-webkit-keyframes twinkle { 0%, 100% { opacity: 1; } 45% { opacity: 0.45; } 55% { opacity: 0.45; } }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 45% { opacity: 0.45; } 55% { opacity: 0.45; } }
+.sway { -webkit-animation: sway 4.5s ease-in-out infinite; animation: sway 4.5s ease-in-out infinite; }
+@-webkit-keyframes sway { 0%, 100% { -webkit-transform: rotate(-4deg); } 50% { -webkit-transform: rotate(4deg); } }
+@keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+#hatLogo { position: absolute; left: 2.6%; top: 13vh; width: 7.2vw; height: 7.2vw; z-index: 4; }
+#hatLogo img { width: 100%; height: 100%; border-radius: 22%; box-shadow: 0 0.5vw 1.6vw rgba(0,0,0,0.45); }
+#hatLogo svg { position: absolute; left: -12%; top: -46%; width: 104%; }
+.spark { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #ffd970; box-shadow: 0 0 8px #ffcc4d;
+    -webkit-transition: opacity 1.4s ease-out, -webkit-transform 1.4s ease-out; transition: opacity 1.4s ease-out, transform 1.4s ease-out; }
 #wKick { position: absolute; top: 23%; width: 100%; text-align: center; font-style: italic; font-size: 1.8vw; color: #e8cf9b; }
 #ribbon { position: absolute; left: 0; right: 0; top: 30.5%; height: 13.9vh; background: #a3202a; box-shadow: 0 0.6vw 0 #7d151d; }
 #ribbon h1 { margin: 0; text-align: center; font: 700 5.9vw/13.9vh "HN Lora", Georgia, serif; color: #fff3dc; white-space: nowrap; }
-#tag { position: absolute; left: 10.5%; top: 52%; width: 27%; background: #f6efe2; color: #2b1d14; padding: 1.8vw 2vw 1.6vw 4.4vw;
-    -webkit-transform: rotate(-3deg); transform: rotate(-3deg); font-size: 1.2vw; line-height: 1.6; box-shadow: 0 0.7vw 0 rgba(0,0,0,0.2); border-radius: 0.4vw; }
+#tag { position: absolute; left: 10.5%; top: 50%; width: 30%; background: #f6efe2; color: #2b1d14; padding: 1.4vw 2vw 1.3vw 4.4vw;
+    -webkit-transform: rotate(-3deg); transform: rotate(-3deg); font-size: 1.05vw; line-height: 1.45; box-shadow: 0 0.7vw 0 rgba(0,0,0,0.2); border-radius: 0.4vw; }
 #tag:before { content: ""; position: absolute; left: 1.3vw; top: 50%; width: 0.95vw; height: 0.95vw; margin-top: -0.47vw; border-radius: 50%; background: #0f2a22; }
 #tag h3 { margin: 0 0 0.3vw; font: 700 1.6vw "HN Lora", Georgia, serif; color: #a3202a; }
 #tag ol { margin: 0; padding-left: 1.3vw; }
@@ -130,7 +139,8 @@ body.roles #roles, body.winter #winter { display: block; }
 
 <!-- Winter lodge -->
 <div class="theme" id="winter">
-    <div id="lights"><div class="wire"></div></div>
+    <div id="decor"></div>
+    <div id="hatLogo"><img src="discord/logo.png" alt=""></div>
     <div id="wKick">Season's greetings from</div>
     <div id="ribbon"><h1 data-b="server">HubNet</h1></div>
     <div id="tag"><h3>House rules</h3><ol id="wRules"></ol></div>
@@ -184,18 +194,6 @@ body.roles #roles, body.winter #winter { display: block; }
     var rules = cfg.rules || [];
     for (var i = 0; i < rules.length; i++) { var li = document.createElement("li"); setText(li, rules[i]); $("wRules").appendChild(li); }
     if (!rules.length) $("tag").style.display = "none";
-
-    // Fairy lights across the top
-    var COLS = ["#ff4d4d", "#ffd447", "#4dd27a", "#4db8ff"];
-    for (i = 0; i < 15; i++) {
-        var b = document.createElement("i"), x = (i + 0.5) / 15;
-        b.style.left = (x * 100) + "%";
-        b.style.top = (Math.sin(x * Math.PI) * 6.5 + 1.2) + "vh";
-        b.style.background = COLS[i % 4];
-        b.style.boxShadow = "0 0 1.2vw " + COLS[i % 4];
-        b.style.webkitAnimationDelay = b.style.animationDelay = (-(i * 0.7) % 2.4) + "s";
-        $("lights").appendChild(b);
-    }
 
     // Clock (roles corner)
     function pad(n) { return n < 10 ? "0" + n : "" + n; }
@@ -305,6 +303,241 @@ body.roles #roles, body.winter #winter { display: block; }
             if (left === stop) { clearInterval(iv); if (!stop) SetStatusChanged("Sending client info..."); }
         }, 120);
     }
+})();
+</script>
+<!-- Winter decorations: snowy ledge + icicles, a light string with every bulb hanging off the wire,
+     baubles swaying on strings, the moon, Santa's sleigh flying across now and then, a hat on the logo.
+     Drawn in SVG at the window's real size (redrawn when it changes), plain ES5 for GMod's browser. -->
+<script>
+(function () {
+    if (document.body.className !== "winter") { document.getElementById("hatLogo").style.display = "none"; return; }
+    var NS = "http://www.w3.org/2000/svg";
+    var decor = document.getElementById("decor");
+    function el(name, attrs, parent) {
+        var e = document.createElementNS(NS, name);
+        for (var k in attrs) if (attrs.hasOwnProperty(k)) e.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(e);
+        return e;
+    }
+    var uid = 0;
+    function radial(defs, stops, cx, cy) {
+        var id = "g" + (uid++);
+        var g = el("radialGradient", { id: id, cx: cx || "50%", cy: cy || "50%", r: "50%" }, defs);
+        for (var i = 0; i < stops.length; i++) el("stop", { offset: stops[i][0], "stop-color": stops[i][1], "stop-opacity": stops[i][2] == null ? 1 : stops[i][2] }, g);
+        return "url(#" + id + ")";
+    }
+    function linear(defs, stops, x2, y2) {
+        var id = "g" + (uid++);
+        var g = el("linearGradient", { id: id, x1: 0, y1: 0, x2: x2 == null ? 0 : x2, y2: y2 == null ? 1 : y2 }, defs);
+        for (var i = 0; i < stops.length; i++) el("stop", { offset: stops[i][0], "stop-color": stops[i][1], "stop-opacity": stops[i][2] == null ? 1 : stops[i][2] }, g);
+        return "url(#" + id + ")";
+    }
+    // a seeded random, so the icicles don't jump about when the window is resized
+    var seed;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+
+    var COLS = [["#ff5a5a", "#b3141f"], ["#ffd447", "#c98a00"], ["#4fe08a", "#11834a"], ["#5cc4ff", "#1167c9"], ["#fff1c9", "#d6a64a"]];
+    var baubles = [];
+
+    function draw() {
+        decor.innerHTML = "";
+        baubles = [];
+        seed = 7;
+        var W = window.innerWidth, H = window.innerHeight;
+        var svg = el("svg", { width: W, height: H }, decor);
+        var defs = el("defs", {}, svg);
+
+        // the moon, high on the right, for the sleigh to cross
+        var mx = W * 0.75, my = H * 0.205, mr = H * 0.058;
+        el("circle", { cx: mx, cy: my, r: mr * 2.6, fill: radial(defs, [[0, "#fff6da", 0.22], [1, "#fff6da", 0]]) }, svg);
+        el("circle", { cx: mx, cy: my, r: mr, fill: radial(defs, [[0, "#fffdf3"], [0.7, "#f6eccb"], [1, "#e2d3a4"]], "40%", "38%") }, svg);
+        el("circle", { cx: mx - mr * 0.3, cy: my + mr * 0.2, r: mr * 0.16, fill: "#e6d8ab", opacity: 0.6 }, svg);
+        el("circle", { cx: mx + mr * 0.35, cy: my - mr * 0.25, r: mr * 0.1, fill: "#e6d8ab", opacity: 0.5 }, svg);
+
+        // baubles hang behind the light string: strings first
+        var ledge = H * 0.03;
+        var BAUBLES = [
+            { x: 0.865, len: 0.12, r: 0.034, col: ["#ff6b6b", "#a8121c"], band: "stripe" },
+            { x: 0.905, len: 0.13, r: 0.036, col: ["#ffe27a", "#b9840a"], band: "drop" },
+            { x: 0.945, len: 0.085, r: 0.03, col: ["#5fe69a", "#0e7a43"], band: "zigzag" },
+            { x: 0.17, len: 0.07, r: 0.026, col: ["#6fc8ff", "#1259b8"], band: "dots" },
+        ];
+        for (var b = 0; b < BAUBLES.length; b++) {
+            // (sized by the screen's shorter side, so they don't crowd together on a squarer screen)
+            var U = Math.min(H, W * 0.5625);
+            var B = BAUBLES[b], bx = W * B.x, top = ledge * 0.6, len = U * B.len, r = U * B.r;
+            var g = el("g", {}, svg);
+            el("line", { x1: bx, y1: top, x2: bx, y2: top + len, stroke: "#3a2c1c", "stroke-width": Math.max(1, H * 0.0018) }, g);
+            var cy = top + len + r * 1.05;
+            // cap and ring
+            el("rect", { x: bx - r * 0.28, y: top + len, width: r * 0.56, height: r * 0.3, rx: r * 0.06, fill: linear(defs, [[0, "#f6d77a"], [0.5, "#b8862a"], [1, "#e9c25c"]], 1, 0) }, g);
+            el("circle", { cx: bx, cy: top + len - r * 0.05, r: r * 0.1, fill: "none", stroke: "#c99a3a", "stroke-width": r * 0.05 }, g);
+            if (B.band === "drop") {
+                // a long teardrop
+                var dh = r * 2.6, y0 = top + len + r * 0.28;
+                el("path", { d: "M" + (bx - r * 0.85) + "," + (y0 + r * 0.7) + " C" + (bx - r * 1.05) + "," + (y0 + r * 0.05) + " " + (bx + r * 1.05) + "," + (y0 + r * 0.05) + " " + (bx + r * 0.85) + "," + (y0 + r * 0.7) +
+                    " L" + bx + "," + (y0 + dh) + " Z", fill: radial(defs, [[0, B.col[0]], [1, B.col[1]]], "38%", "25%"), stroke: "rgba(0,0,0,0.25)", "stroke-width": 1 }, g);
+                el("path", { d: "M" + (bx - r * 0.78) + "," + (y0 + r * 0.82) + " Q" + bx + "," + (y0 + r * 1.25) + " " + (bx + r * 0.78) + "," + (y0 + r * 0.82), fill: "none", stroke: "#c4121f", "stroke-width": r * 0.16 }, g);
+                el("ellipse", { cx: bx - r * 0.35, cy: y0 + r * 0.45, rx: r * 0.18, ry: r * 0.32, fill: "#fff", opacity: 0.55 }, g);
+            } else {
+                el("circle", { cx: bx, cy: cy, r: r, fill: radial(defs, [[0, B.col[0]], [1, B.col[1]]], "36%", "32%"), stroke: "rgba(0,0,0,0.25)", "stroke-width": 1 }, g);
+                if (B.band === "stripe") {
+                    el("rect", { x: bx - r, y: cy - r * 0.16, width: r * 2, height: r * 0.32, fill: "#fff", opacity: 0.9 }, g);
+                    el("circle", { cx: bx, cy: cy, r: r, fill: "none", stroke: "rgba(0,0,0,0.25)", "stroke-width": 1 }, g);
+                } else if (B.band === "zigzag") {
+                    var zz = "M" + (bx - r * 0.97) + "," + cy;
+                    for (var z = 1; z <= 8; z++) zz += " L" + (bx - r * 0.97 + z * r * 0.2425) + "," + (cy + (z % 2 ? -r * 0.22 : r * 0.12));
+                    el("path", { d: zz, fill: "none", stroke: "#fff", "stroke-width": r * 0.13, "stroke-linejoin": "round" }, g);
+                } else {
+                    for (var dd = 0; dd < 5; dd++) el("circle", { cx: bx - r * 0.62 + dd * r * 0.31, cy: cy + (dd % 2 ? r * 0.18 : -r * 0.1), r: r * 0.09, fill: "#fff", opacity: 0.85 }, g);
+                }
+                el("ellipse", { cx: bx - r * 0.38, cy: cy - r * 0.4, rx: r * 0.22, ry: r * 0.14, fill: "#fff", opacity: 0.6, transform: "rotate(-35 " + (bx - r * 0.38) + " " + (cy - r * 0.4) + ")" }, g);
+            }
+            baubles.push({ g: g, x: bx, y: top, phase: b * 1.7, amp: 3 + b });
+        }
+
+        // the light string: swags between hooks just under the ledge, each bulb on the wire, hanging
+        // straight off it (turned with the wire), its cap on the wire
+        var swags = W > 1400 ? 6 : 5, hookY = ledge * 1.35, sag = H * 0.05;
+        var per = 7, L = Math.max(13, H * 0.027);
+        var wire = "";
+        var bulbs = [];
+        for (var sI = 0; sI < swags; sI++) {
+            var x0 = -W * 0.01 + (W * 1.02) * sI / swags, x1 = -W * 0.01 + (W * 1.02) * (sI + 1) / swags;
+            var cx = (x0 + x1) / 2, cyc = hookY + sag * 2;
+            wire += (sI === 0 ? "M" + x0 + "," + hookY : "") + " Q" + cx + "," + cyc + " " + x1 + "," + hookY;
+            for (var k = 0; k < per; k++) {
+                var t = (k + 0.5) / per, u = 1 - t;
+                var px = u * u * x0 + 2 * u * t * cx + t * t * x1, py = u * u * hookY + 2 * u * t * cyc + t * t * hookY;
+                var dx = 2 * u * (cx - x0) + 2 * t * (x1 - cx), dy = 2 * u * (cyc - hookY) + 2 * t * (hookY - cyc);
+                bulbs.push({ x: px, y: py, a: Math.atan2(dy, dx) * 180 / Math.PI, n: bulbs.length });
+            }
+        }
+        el("path", { d: wire, fill: "none", stroke: "#0e1a12", "stroke-width": Math.max(2, H * 0.003), "stroke-linecap": "round" }, svg);
+        el("path", { d: wire, fill: "none", stroke: "#2f4a35", "stroke-width": Math.max(1, H * 0.0012), transform: "translate(0,-1)" }, svg);
+        for (var i = 0; i < bulbs.length; i++) {
+            var bu = bulbs[i], c = COLS[i % COLS.length];
+            var bg = el("g", { "class": "bulb", transform: "translate(" + bu.x + "," + bu.y + ") rotate(" + bu.a + ")" }, svg);
+            bg.style.webkitAnimationDelay = bg.style.animationDelay = (-((i * 1.37) % 2.6)).toFixed(2) + "s";
+            // glow, then the bulb (C9 shape) hanging down from its cap, then a highlight
+            el("circle", { cx: 0, cy: L * 0.95, r: L * 1.5, fill: radial(defs, [[0, c[0], 0.55], [1, c[0], 0]]) }, bg);
+            el("path", { d: "M" + (-L * 0.3) + "," + (L * 0.36) + " C" + (-L * 0.52) + "," + (L * 0.75) + " " + (-L * 0.36) + "," + (L * 1.3) + " 0," + (L * 1.5) +
+                " C" + (L * 0.36) + "," + (L * 1.3) + " " + (L * 0.52) + "," + (L * 0.75) + " " + (L * 0.3) + "," + (L * 0.36) + " Z",
+                fill: radial(defs, [[0, "#ffffff"], [0.35, c[0]], [1, c[1]]], "45%", "40%") }, bg);
+            el("ellipse", { cx: -L * 0.12, cy: L * 0.72, rx: L * 0.07, ry: L * 0.2, fill: "#fff", opacity: 0.7 }, bg);
+            el("rect", { x: -L * 0.2, y: -L * 0.02, width: L * 0.4, height: L * 0.42, rx: L * 0.06, fill: "#1f3a26", stroke: "#0b160e", "stroke-width": 1 }, bg);
+        }
+
+        // the snowy ledge along the top, with icicles hanging off it (in front of the hooks)
+        var lp = "M0,0 L" + W + ",0 L" + W + "," + ledge;
+        var steps = Math.ceil(W / 40);
+        for (var q = steps; q >= 0; q--) {
+            var xq = W * q / steps;
+            lp += " Q" + (xq + W / steps / 2) + "," + (ledge + H * 0.012 * rnd()) + " " + xq + "," + (ledge - H * 0.004 + H * 0.008 * rnd());
+        }
+        lp += " Z";
+        var ice = linear(defs, [[0, "#ffffff", 0.95], [1, "#bfe4ff", 0.75]]);
+        var icicles = "";
+        var nIce = Math.ceil(W / 22);
+        for (var ic = 0; ic < nIce; ic++) {
+            var ix = (ic + rnd() * 0.8) * W / nIce, iw = H * (0.006 + rnd() * 0.008), ih = H * (0.012 + Math.pow(rnd(), 2) * 0.06);
+            icicles += "M" + (ix - iw) + "," + (ledge - 2) + " L" + (ix + iw) + "," + (ledge - 2) + " L" + (ix + iw * 0.15) + "," + (ledge + ih) + " Z ";
+        }
+        el("path", { d: icicles, fill: ice }, svg);
+        el("path", { d: lp, fill: linear(defs, [[0, "#ffffff"], [0.7, "#f1f8ff"], [1, "#cfe5f6"]]), filter: "" }, svg);
+        el("path", { d: "M0," + (ledge * 0.35) + " L" + W + "," + (ledge * 0.35), stroke: "#ffffff", "stroke-width": ledge * 0.5, opacity: 0.6 }, svg);
+
+        // Santa's sleigh, drawn once at its own size, flown across by the timer below
+        sleighSize = Math.max(220, W * 0.2);
+        sleigh = el("svg", { width: sleighSize, height: sleighSize * 0.32, viewBox: "0 0 300 96" }, decor);
+        sleigh.style.position = "absolute";
+        sleigh.style.webkitFilter = sleigh.style.filter = "drop-shadow(0 0 3px rgba(255,244,210,0.55)) drop-shadow(0 0 10px rgba(255,244,210,0.25))";
+        sleigh.style.left = "-1000px";
+        drawSleigh(sleigh);
+    }
+
+    // a silhouette against the moon: Santa in his sleigh, three reindeer at a gallop
+    function drawSleigh(s) {
+        var ink = "#081510";
+        var g = el("g", { fill: ink, stroke: ink, "stroke-linecap": "round", "stroke-linejoin": "round" }, s);
+        // runner and sleigh body
+        el("path", { d: "M6,74 Q2,86 14,86 L84,86 Q94,86 96,78", fill: "none", "stroke-width": 3 }, g);
+        el("path", { d: "M18,82 L22,72 M70,82 L72,72", fill: "none", "stroke-width": 2.5 }, g);
+        el("path", { d: "M10,46 Q8,72 22,72 L74,72 Q88,72 92,56 L96,48 Q90,52 84,52 L30,54 Q24,40 10,46 Z", "stroke-width": 1 }, g);
+        // the sack and Santa
+        el("path", { d: "M18,50 Q14,30 26,24 Q36,22 38,34 Q40,46 34,52 Z", "stroke-width": 1 }, g);
+        el("path", { d: "M44,52 Q42,36 52,32 Q62,32 64,44 L66,52 Z", "stroke-width": 1 }, g);
+        el("circle", { cx: 56, cy: 26, r: 6.5, "stroke-width": 1 }, g);
+        el("path", { d: "M50,24 Q56,10 66,14 Q62,18 63,24 Z", "stroke-width": 1 }, g);
+        el("circle", { cx: 67, cy: 13, r: 2.6, "stroke-width": 1 }, g);
+        el("path", { d: "M64,40 L104,48", fill: "none", "stroke-width": 1.4 }, g); // the reins
+        // reindeer
+        for (var r = 0; r < 3; r++) {
+            var ox = 120 + r * 60, oy = 46 - r * 6, up = r % 2 === 0;
+            el("path", { d: "M" + (ox - 52) + "," + (oy + 4) + " L" + (ox - 8) + "," + (oy + 2), fill: "none", "stroke-width": 1.2 }, g);
+            el("ellipse", { cx: ox, cy: oy, rx: 15, ry: 7, "stroke-width": 1 }, g);
+            el("path", { d: "M" + (ox + 10) + "," + (oy - 3) + " L" + (ox + 18) + "," + (oy - 15), fill: "none", "stroke-width": 6 }, g);
+            el("ellipse", { cx: ox + 22, cy: oy - 17, rx: 6, ry: 3.6, transform: "rotate(18 " + (ox + 22) + " " + (oy - 17) + ")", "stroke-width": 1 }, g);
+            el("path", { d: "M" + (ox + 17) + "," + (oy - 19) + " L" + (ox + 13) + "," + (oy - 30) + " M" + (ox + 14) + "," + (oy - 25) + " L" + (ox + 8) + "," + (oy - 28) +
+                " M" + (ox + 19) + "," + (oy - 20) + " L" + (ox + 20) + "," + (oy - 31) + " M" + (ox + 20) + "," + (oy - 26) + " L" + (ox + 25) + "," + (oy - 30), fill: "none", "stroke-width": 1.6 }, g);
+            // legs at a gallop: front pair reaching forward, back pair kicking out
+            var f = up ? 1 : -1;
+            el("path", { d: "M" + (ox + 9) + "," + (oy + 4) + " L" + (ox + 18) + "," + (oy + 12 + f * 2) + " L" + (ox + 24) + "," + (oy + 10) +
+                " M" + (ox + 5) + "," + (oy + 5) + " L" + (ox + 12) + "," + (oy + 15) + " L" + (ox + 17) + "," + (oy + 16) +
+                " M" + (ox - 9) + "," + (oy + 4) + " L" + (ox - 18) + "," + (oy + 12) + " L" + (ox - 26) + "," + (oy + 11 - f * 2) +
+                " M" + (ox - 5) + "," + (oy + 5) + " L" + (ox - 11) + "," + (oy + 15) + " L" + (ox - 18) + "," + (oy + 18), fill: "none", "stroke-width": 2.2 }, g);
+            el("path", { d: "M" + (ox - 14) + "," + (oy - 3) + " L" + (ox - 19) + "," + (oy - 7), fill: "none", "stroke-width": 2.5 }, g);
+        }
+        // Rudolph's nose on the lead reindeer
+        el("circle", { cx: 120 + 2 * 60 + 28, cy: 46 - 12 - 15, r: 2.6, fill: "#ff3b3b", stroke: "none" }, s);
+        el("circle", { cx: 120 + 2 * 60 + 28, cy: 46 - 12 - 15, r: 6, fill: "#ff3b3b", stroke: "none", opacity: 0.3 }, s);
+    }
+
+    var sleigh, sleighSize;
+    draw();
+    var resizeT;
+    window.addEventListener("resize", function () { clearTimeout(resizeT); resizeT = setTimeout(draw, 200); });
+
+    // the logo's Santa hat
+    (function () {
+        var hs = el("svg", { viewBox: "0 0 120 90" }, document.getElementById("hatLogo"));
+        var d = el("defs", {}, hs);
+        el("path", { d: "M14,72 Q20,26 62,14 Q96,6 108,34 Q100,30 92,34 Q74,44 98,72 Z", fill: radial(d, [[0, "#ff4b4b"], [1, "#b0101b"]], "40%", "30%") }, hs);
+        el("rect", { x: 6, y: 64, width: 100, height: 20, rx: 10, fill: "#f7f7f2", stroke: "#d9dee6", "stroke-width": 1.5 }, hs);
+        el("circle", { cx: 108, cy: 38, r: 10, fill: "#f7f7f2", stroke: "#d9dee6", "stroke-width": 1.5 }, hs);
+    })();
+
+    // swaying baubles, and the sleigh every so often with a trail of sparks
+    var flyStart = new Date().getTime() + 2500, FLY = 13000, EVERY = 30000, lastSpark = 0;
+    setInterval(function () {
+        var now = new Date().getTime(), W = window.innerWidth, H = window.innerHeight;
+        for (var i = 0; i < baubles.length; i++) {
+            var b = baubles[i], a = Math.sin(now / 1100 + b.phase) * b.amp;
+            b.g.setAttribute("transform", "rotate(" + a.toFixed(2) + " " + b.x + " " + b.y + ")");
+        }
+        var t = (now - flyStart) / FLY;
+        if (t > (EVERY / FLY)) { flyStart = now; t = 0; }
+        if (!sleigh) return;
+        if (t < 0 || t > 1) { sleigh.style.left = "-1000px"; return; }
+        var x = -sleighSize + t * (W + sleighSize * 1.3);
+        var y = H * (0.2 - 0.07 * t) + Math.sin(t * 9) * H * 0.008;
+        sleigh.style.left = x + "px";
+        sleigh.style.top = y + "px";
+        if (now - lastSpark > 45) {
+            lastSpark = now;
+            var sp = document.createElement("div");
+            sp.className = "spark";
+            sp.style.left = (x + sleighSize * 0.05 + Math.random() * 8) + "px";
+            sp.style.top = (y + sleighSize * 0.25 + Math.random() * 8) + "px";
+            decor.appendChild(sp);
+            setTimeout(function (e) { return function () {
+                e.style.opacity = 0;
+                var tr = "translate(" + (-20 - Math.random() * 30) + "px," + (25 + Math.random() * 30) + "px) scale(0.3)";
+                e.style.webkitTransform = e.style.transform = tr;
+            }; }(sp), 30);
+            setTimeout(function (e) { return function () { if (e.parentNode) e.parentNode.removeChild(e); }; }(sp), 1600);
+        }
+    }, 33);
 })();
 </script>
 <!-- Snowfall: always on the winter look; on the roles look only if config.js says snow: true -->
