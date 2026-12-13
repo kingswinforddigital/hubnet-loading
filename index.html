@@ -344,11 +344,16 @@ body.roles #roles, body.winter #winter { display: block; }
         var defs = el("defs", {}, svg);
 
         // the moon, high on the right, for the sleigh to cross
-        var mx = W * 0.75, my = H * 0.205, mr = H * 0.058;
-        el("circle", { cx: mx, cy: my, r: mr * 2.6, fill: radial(defs, [[0, "#fff6da", 0.22], [1, "#fff6da", 0]]) }, svg);
-        el("circle", { cx: mx, cy: my, r: mr, fill: radial(defs, [[0, "#fffdf3"], [0.7, "#f6eccb"], [1, "#e2d3a4"]], "40%", "38%") }, svg);
-        el("circle", { cx: mx - mr * 0.3, cy: my + mr * 0.2, r: mr * 0.16, fill: "#e6d8ab", opacity: 0.6 }, svg);
-        el("circle", { cx: mx + mr * 0.35, cy: my - mr * 0.25, r: mr * 0.1, fill: "#e6d8ab", opacity: 0.5 }, svg);
+        var mx = W * 0.75, my = H * 0.2, mr = Math.min(H, W * 0.5625) * 0.042;
+        el("circle", { cx: mx, cy: my, r: mr * 3.2, fill: radial(defs, [[0, "#cfe6ff", 0.2], [0.4, "#cfe6ff", 0.08], [1, "#cfe6ff", 0]]) }, svg);
+        el("circle", { cx: mx, cy: my, r: mr, fill: radial(defs, [[0, "#ffffff"], [0.55, "#eef3f8"], [1, "#b9c6d4"]], "36%", "34%") }, svg);
+        var CR = [[-0.32, 0.18, 0.2], [0.3, -0.28, 0.13], [0.22, 0.38, 0.1], [-0.05, -0.45, 0.08], [0.48, 0.08, 0.07], [-0.5, -0.15, 0.06]];
+        for (var c = 0; c < CR.length; c++) {
+            el("circle", { cx: mx + mr * CR[c][0], cy: my + mr * CR[c][1], r: mr * CR[c][2], fill: "#a9b7c6", opacity: 0.55 }, svg);
+            el("circle", { cx: mx + mr * (CR[c][0] - CR[c][2] * 0.2), cy: my + mr * (CR[c][1] - CR[c][2] * 0.2), r: mr * CR[c][2] * 0.75, fill: "#c9d4df", opacity: 0.6 }, svg);
+        }
+        // the dark edge: a soft shadow on the lower right so it reads as a ball, not a disc
+        el("circle", { cx: mx, cy: my, r: mr, fill: radial(defs, [[0, "#000000", 0], [0.75, "#000000", 0], [1, "#1a2840", 0.35]], "30%", "28%") }, svg);
 
         // baubles hang behind the light string: strings first
         var ledge = H * 0.03;
@@ -433,11 +438,16 @@ body.roles #roles, body.winter #winter { display: block; }
         }
         lp += " Z";
         var ice = linear(defs, [[0, "#ffffff", 0.95], [1, "#bfe4ff", 0.75]]);
-        var icicles = "";
-        var nIce = Math.ceil(W / 22);
-        for (var ic = 0; ic < nIce; ic++) {
-            var ix = (ic + rnd() * 0.8) * W / nIce, iw = H * (0.006 + rnd() * 0.008), ih = H * (0.012 + Math.pow(rnd(), 2) * 0.06);
-            icicles += "M" + (ix - iw) + "," + (ledge - 2) + " L" + (ix + iw) + "," + (ledge - 2) + " L" + (ix + iw * 0.15) + "," + (ledge + ih) + " Z ";
+        // icicles: thin tapered spikes in loose clusters, sized to the screen (not to its pixel count)
+        var icicles = "", k = Math.min(H, W * 0.5625) / 1080, ix = rnd() * 30 * k;
+        while (ix < W) {
+            var iw = (3 + rnd() * 4.5) * k, r2 = rnd();
+            var ih = (r2 < 0.55 ? 10 + rnd() * 18 : r2 < 0.88 ? 26 + rnd() * 30 : 55 + rnd() * 45) * k;
+            var bend = (rnd() - 0.5) * iw * 0.8, top = ledge - 6 * k;
+            icicles += "M" + (ix - iw) + "," + top +
+                " Q" + (ix - iw * 0.55) + "," + (ledge + ih * 0.45) + " " + (ix + bend) + "," + (ledge + ih) +
+                " Q" + (ix + iw * 0.45) + "," + (ledge + ih * 0.4) + " " + (ix + iw) + "," + top + " Z ";
+            ix += (rnd() < 0.25 ? 34 + rnd() * 60 : 9 + rnd() * 12) * k + iw * 2;
         }
         el("path", { d: icicles, fill: ice }, svg);
         el("path", { d: lp, fill: linear(defs, [[0, "#ffffff"], [0.7, "#f1f8ff"], [1, "#cfe5f6"]]), filter: "" }, svg);
