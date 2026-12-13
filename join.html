@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join HubNet</title>
+<meta property="og:title" content="Join HubNet">
+<meta property="og:description" content="One click into the server.">
+<meta property="og:image" content="discord/logo.png">
+<link rel="icon" href="discord/logo.png">
+<style>
+@font-face { font-family: Anton; src: url(fonts/Anton-Regular.ttf); }
+@font-face { font-family: Fira; src: url(fonts/FiraSans-SemiBold.ttf); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  display: grid; place-items: center; color: #f2f6fc; font-family: Fira, system-ui, sans-serif;
+  background: radial-gradient(circle at 80% 30%, rgba(26,136,255,.28), transparent 45%),
+              linear-gradient(135deg, #080d1a, #12203c);
+}
+.card { text-align: center; padding: 48px 40px; max-width: 460px; }
+img { width: 96px; height: 96px; }
+h1 { font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 46px; letter-spacing: .5px; margin: 18px 0 6px; }
+p { color: #b0c0dc; margin: 0 0 26px; line-height: 1.5; }
+a.btn {
+  display: inline-block; padding: 14px 30px; border-radius: 10px; background: #1a88ff; color: #fff;
+  text-decoration: none; font-size: 18px; box-shadow: 0 8px 30px rgba(26,136,255,.35);
+}
+a.btn:hover { background: #46a2ff; }
+code { display: block; margin-top: 22px; color: #92a2be; font-size: 14px; }
+.bad { color: #f05858; }
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="discord/logo.png" alt="">
+  <h1>JOINING HUBNET</h1>
+  <p id="msg">Opening Garry's Mod through Steam...</p>
+  <a class="btn" id="go" href="#">Join now</a>
+  <code id="addr"></code>
+</div>
+<script>
+// Only ever opens steam://connect to an IP:port (nothing else can be passed through this page).
+(function () {
+  var q = new URLSearchParams(location.search);
+  var ip = (q.get("ip") || "").trim();
+  var ok = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3}):(\d{2,5})$/.exec(ip);
+  if (ok) ok = ok.slice(1, 5).every(function (n) { return +n <= 255; }) && +ok[5] <= 65535;
+  var go = document.getElementById("go"), msg = document.getElementById("msg");
+  if (!ok) {
+    msg.className = "bad";
+    msg.textContent = "That server address doesn't look right.";
+    go.style.display = "none";
+    return;
+  }
+  var url = "steam://connect/" + ip;
+  go.href = url;
+  document.getElementById("addr").textContent = "connect " + ip;
+  var name = (q.get("name") || "").replace(/[^\w \-]/g, "").slice(0, 32);
+  if (name) msg.textContent = "Opening " + name + " in Garry's Mod through Steam...";
+  setTimeout(function () { location.href = url; }, 300);
+})();
+</script>
+</body>
+</html>
