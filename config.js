@@ -1,7 +1,7 @@
-// HubNet loading screen settings. Edit this file, not index.html.
+// Seabright (was HubNet) loading screen settings. Edit this file, not index.html.
 // Nothing secret goes here: this page is public.
 var HUBNET_LOADING = {
-    network: "HubNet",
+    network: "Seabright",
     tagline: "Custom servers. One network.",
 
     // Look: "roles" (innocent / traitor / detective), "winter" (the Christmas lodge), or "auto":
@@ -11,7 +11,7 @@ var HUBNET_LOADING = {
     // roles: { innocent: "...", traitor: "...", detective: "..." },
     // question: "Which one are you?",
     discord: "",            // e.g. "discord.gg/yourcode" (shown as text: links can't be clicked while loading)
-    website: "",            // e.g. "hubnet.gg"
+    website: "",            // e.g. "seabright.gg"
 
     // Background pictures, shown in turn. Put the files next to this page (e.g. "bg/1.jpg").
     // Map-specific pictures win: "maps/ttt_lego.jpg" is used on ttt_lego if listed in mapImages.
@@ -20,10 +20,10 @@ var HUBNET_LOADING = {
 
     // Tips, shown one at a time.
     tips: [
-        "Press F4 to open the HubNet menu: shop, loadout, season pass and more.",
+        "Press F4 to open the Seabright menu: shop, loadout, season pass and more.",
         "Tap H to play your quick taunt. Hold H for the taunt wheel.",
         "Type /rtv to ask for a map vote.",
-        "Crates, cosmetics and your loadout follow you across every HubNet server.",
+        "Crates, cosmetics and your loadout follow you across every Seabright server.",
         "Spotted a rule breaker? Report them from the scoreboard (Tab).",
         "Start a chat message with @ to message staff privately.",
         "Change your crosshair in F4 > Settings > Crosshair.",

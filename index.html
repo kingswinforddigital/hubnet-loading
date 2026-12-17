@@ -2,8 +2,8 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>HubNet</title>
-<!-- HubNet loading screen. GMod shows this while players join (sv_loadingurl).
+<title>Seabright</title>
+<!-- Seabright loading screen. GMod shows this while players join (sv_loadingurl).
      Two looks: "roles" (innocent / traitor / detective) and "winter" (December).
      config.js picks one; ?theme=roles or ?theme=winter overrides it, ?demo=1 fakes a join.
      Written for GMod's old built-in browser too: plain ES5, no flexbox, grid or CSS variables. -->
@@ -123,7 +123,7 @@ body.roles #roles, body.winter #winter { display: block; }
     <div class="role r2"><h2>Traitor</h2><p id="r2"></p></div>
     <div class="role r3"><h2 class="small">Detective</h2><p id="r3"></p></div>
     <div id="clockR"><span data-b="time"></span></div>
-    <div id="question"><h1 id="question1">Which one are you?</h1><div class="sub"><span data-b="server">HubNet</span> &nbsp;·&nbsp; <span data-b="map">Loading</span></div></div>
+    <div id="question"><h1 id="question1">Which one are you?</h1><div class="sub"><span data-b="server">Seabright</span> &nbsp;·&nbsp; <span data-b="map">Loading</span></div></div>
     <div id="tipRow"><span class="label" id="tipLabel">TIP</span><span id="tipText"></span></div>
     <div id="dock">
         <div class="stat">Map<b data-b="map">Loading</b></div>
@@ -139,7 +139,7 @@ body.roles #roles, body.winter #winter { display: block; }
 <div class="theme" id="winter">
     <div id="decor"></div>
     <div id="wKick">Season's greetings from</div>
-    <div id="ribbon"><h1 data-b="server">HubNet</h1></div>
+    <div id="ribbon"><h1 data-b="server">Seabright</h1></div>
     <div id="tag"><h3>House rules</h3><ol id="wRules"></ol><p class="more">The full list: type <b>/rules</b> in game.</p></div>
     <div id="wInfo">Tonight's map <b data-b="map">Loading</b><br><span data-show="slots"><b data-b="slots"></b> places by the fire<br></span>Winter crates are dropping now
         <div id="wTip"></div></div>
@@ -176,8 +176,8 @@ body.roles #roles, body.winter #winter { display: block; }
         n = n.replace(/_(v|b|a|rc|beta|alpha|final|fix)\d*[a-z]?$/i, "").replace(/_/g, " ");
         return n.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }) || map;
     }
-    // "HubNet TTT | Fully Custom | ..." -> "HubNet TTT"
-    function shortName(s) { return String(s || "").split("|")[0].replace(/^\s+|\s+$/g, "") || cfg.network || "HubNet"; }
+    // "Seabright TTT | Fully Custom | ..." -> "Seabright TTT"
+    function shortName(s) { return String(s || "").split("|")[0].replace(/^\s+|\s+$/g, "") || cfg.network || "Seabright"; }
 
     // Static text
     var R = cfg.roles || {};
@@ -185,7 +185,7 @@ body.roles #roles, body.winter #winter { display: block; }
     setText($("r2"), R.traitor || "Blend in. Buy your gear. Take them out quietly.");
     setText($("r3"), R.detective || "Search the bodies. Your word carries weight.");
     if (cfg.question) setText($("question1"), cfg.question);
-    bind("server", cfg.network || "HubNet");
+    bind("server", cfg.network || "Seabright");
     show("slots", false);
 
     var rules = cfg.rules || [];
@@ -291,7 +291,7 @@ body.roles #roles, body.winter #winter { display: block; }
 
     // Preview in a normal browser: ?demo=1 fakes a join.
     if (param("demo")) {
-        GameDetails("HubNet TTT | Fully Custom | Classic Guns | Crates | Cosmetics", "", param("map") || "ttt_minecraft_haven", 24, "", "terrortown", 0, "en");
+        GameDetails("Seabright TTT | Fully Custom | Classic Guns | Crates | Cosmetics", "", param("map") || "ttt_minecraft_haven", 24, "", "terrortown", 0, "en");
         SetFilesTotal(504); var left = 504;
         var stop = param("stop") ? parseInt(param("stop"), 10) : 0;
         var iv = setInterval(function () {
