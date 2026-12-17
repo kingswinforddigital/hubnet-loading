@@ -33,14 +33,41 @@ var HUBNET_LOADING = {
         "Press G with a gun out to inspect its skin.",
     ],
 
-    // Short rules list shown on the right.
+    // Short rules list (TTT servers). Full rules in game: F4 > Rules.
     rules: [
-        "Respect others. Trash talk is fine; stop if asked.",
-        "No slurs, spam, politics or advertising.",
-        "No RDM. Every kill and KOS needs a valid reason.",
-        "No ghosting. The dead don't tell the living anything.",
-        "No hacking or exploiting. Report exploits instead.",
-        "Staff have the final word. Appeal, don't argue.",
+        "Be decent. Banter is fine; stop when asked.",
+        "No hate, spam or advertising.",
+        "Every shot needs a reason you could explain to staff.",
+        "Dead means silent: no ghosting.",
+        "No cheats or exploits. Report bugs instead.",
+        "Staff make the call. Appeal on Discord, not in game.",
+    ],
+
+    // Per-map profiles: the first whose "match" (a regular expression) fits the map name replaces the
+    // settings it lists. The hub (hub_seabright_vN) gets the Seabright sunset look and its own tips and rules.
+    profiles: [
+        { match: "^hub_", theme: "seabright", tagline: "Casino \u00b7 Arcade \u00b7 Pier \u00b7 Cinema",
+          tips: [
+            "Press E on almost anything: machines, seats, booths, shop counters and the change machines.",
+            "Swap Coins for chips at the change machines in the Lucky Tide casino, and cash out there too.",
+            "Sitting at a slot? SPACE spins. Tap the screen's AUTO and TURBO buttons to play faster.",
+            "Pier games, claw machines and the arcade cost a few Coins and pay out tickets for the prize counter.",
+            "Every bench and seat works: walk up and press E to sit.",
+            "The escalators by the fountain take you down to the lower market.",
+            "Want to watch something together? Request a video at any cinema screen.",
+            "Press F4 for your menu: shop, items, servers and settings.",
+            "Day and night in Seabright follow real UK time.",
+            "The game portals in the concourse take you to TTT and the other servers.",
+            "Need help? Start a chat message with @ to reach staff.",
+          ],
+          rules: [
+            "Be decent. Banter is fine; stop when asked.",
+            "No hate, slurs or sexual content. Ever.",
+            "Play fair: no cheats, macros, alts or exploits.",
+            "Coins, chips and items have no cash value.",
+            "Share the space: don't block seats, machines or escalators.",
+            "Cinema: pick videos the whole room can watch.",
+          ] },
     ],
 
     // Snowfall. Always on the winter look; true = also on the roles look, false = never.

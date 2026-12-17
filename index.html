@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <title>Seabright</title>
 <!-- Seabright loading screen. GMod shows this while players join (sv_loadingurl).
-     Two looks: "roles" (innocent / traitor / detective) and "winter" (December).
-     config.js picks one; ?theme=roles or ?theme=winter overrides it, ?demo=1 fakes a join.
+     Three looks: "roles" (innocent / traitor / detective), "winter" (December) and "seabright" (the hub: sunset
+     sea). config.js picks one, a profile in config.js can pick one per map (hub_* maps get the Seabright look,
+     tips and rules); ?theme=roles|winter|seabright overrides it, ?demo=1 fakes a join.
      Written for GMod's old built-in browser too: plain ES5, no flexbox, grid or CSS variables. -->
 <style>
 @font-face { font-family: "HN Anton"; src: url("fonts/Anton-Regular.ttf"); }
@@ -17,7 +18,7 @@
 html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
 body { background: #0b0b0b; color: #fff; font-family: "HN Fira", "Segoe UI", Arial, sans-serif; font-weight: 600; -webkit-font-smoothing: antialiased; }
 .theme { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-body.roles #roles, body.winter #winter { display: block; }
+body.roles #roles, body.winter #winter, body.seabright #seabright { display: block; }
 
 /* ===== Roles ================================================================================ */
 #roles { background: #0b0b0b; }
@@ -108,6 +109,54 @@ body.roles #roles, body.winter #winter { display: block; }
 @-webkit-keyframes stripes { from { background-position: 0 0; } to { background-position: 45px 0; } }
 @keyframes stripes { from { background-position: 0 0; } to { background-position: 45px 0; } }
 
+/* ===== Seabright (hub) ====================================================================== */
+#seabright { background: #1a2140 url("brand/seabright/bg.jpg") center / cover no-repeat; color: #f6efe2; }
+#seabright .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 46%;
+    background: -webkit-linear-gradient(top, rgba(6,22,30,0) 0%, rgba(6,22,30,0.55) 100%);
+    background: linear-gradient(to bottom, rgba(6,22,30,0) 0%, rgba(6,22,30,0.55) 100%); }
+#sunGlow { position: absolute; left: 72%; top: 55.5%; width: 26vw; height: 26vw; margin: -13vw 0 0 -13vw; border-radius: 50%;
+    background: -webkit-radial-gradient(center, circle, rgba(255,236,190,0.45) 0%, rgba(255,190,120,0.12) 40%, rgba(255,170,100,0) 70%);
+    background: radial-gradient(circle, rgba(255,236,190,0.45) 0%, rgba(255,190,120,0.12) 40%, rgba(255,170,100,0) 70%);
+    -webkit-animation: sunpulse 6s ease-in-out infinite; animation: sunpulse 6s ease-in-out infinite; }
+@-webkit-keyframes sunpulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+@keyframes sunpulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+#sFx { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+#sFx svg { position: absolute; left: 0; top: 0; overflow: visible; }
+#sLogo { position: absolute; left: 50%; top: 6%; width: 40vw; margin-left: -20vw; text-align: center; }
+#sLogo img { width: 100%; display: block; }
+#sTag { margin-top: 0.4vw; font-size: 1.05vw; letter-spacing: 0.55vw; text-transform: uppercase; color: #f3d9a6; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+.glass { position: absolute; background: rgba(12,22,44,0.58); border: 1px solid rgba(243,217,166,0.35); border-radius: 0.8vw;
+    box-shadow: 0 0.8vw 2.4vw rgba(0,0,0,0.35); padding: 1.4vw 1.8vw; }
+.glass h3 { margin: 0 0 0.7vw; font: 700 1.05vw "HN Fira", "Segoe UI", sans-serif; letter-spacing: 0.35vw; text-transform: uppercase; color: #f3d9a6; }
+#sRulesBox { left: 6%; top: 42%; width: 33%; }
+#sRules { margin: 0; padding: 0; list-style: none; counter-reset: r; }
+#sRules li { position: relative; padding: 0.35vw 0 0.35vw 2.3vw; font-size: 1.12vw; line-height: 1.35; color: #f6efe2; }
+#sRules li:before { counter-increment: r; content: counter(r); position: absolute; left: 0; top: 0.35vw; width: 1.5vw; height: 1.5vw;
+    border-radius: 50%; background: #2bb3a3; color: #0c1630; font-size: 0.9vw; line-height: 1.5vw; text-align: center; font-weight: 700; }
+#sRulesBox .more { margin: 0.6vw 0 0; font-size: 0.85vw; color: #bfc6d6; }
+#sInfo { right: 6%; top: 69%; width: 30%; }
+#sInfo .row { overflow: hidden; font-size: 0.85vw; letter-spacing: 0.2vw; text-transform: uppercase; color: #bfc6d6; }
+#sInfo .row b { display: block; font: 400 2.1vw/1.15 "HN Anton", Impact, sans-serif; letter-spacing: 0.06vw; color: #fff; text-transform: none;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#sInfo .col { float: left; margin-right: 2.4vw; max-width: 64%; }
+#sTip { clear: both; margin-top: 0.9vw; font-size: 1.05vw; line-height: 1.45; color: #e8e2d4; min-height: 3vw;
+    -webkit-transition: opacity 0.5s ease; transition: opacity 0.5s ease; }
+#sTip i { font-style: normal; color: #2bd1bd; font-weight: 700; letter-spacing: 0.15vw; margin-right: 0.5vw; }
+#sFoot { position: absolute; left: 6%; right: 6%; bottom: 5.5%; }
+#sFoot .t { overflow: hidden; font-size: 1.05vw; letter-spacing: 0.12vw; color: #f3d9a6; white-space: nowrap; text-shadow: 0 2px 6px rgba(0,0,0,0.6); }
+#sFoot .t .l { float: left; max-width: 85%; overflow: hidden; text-overflow: ellipsis; } #sFoot .t .r { float: right; color: #fff; }
+.tide { position: relative; height: 0.7vw; margin-top: 0.55vw; border-radius: 0.35vw; background: rgba(8,20,34,0.7); overflow: hidden;
+    border: 1px solid rgba(243,217,166,0.3); }
+.tide .fill { height: 100%; width: 0; border-radius: 0.35vw; -webkit-transition: width 0.4s ease; transition: width 0.4s ease;
+    background: -webkit-linear-gradient(left, #1d8f86 0%, #2bd1bd 60%, #f3d9a6 100%);
+    background: linear-gradient(to right, #1d8f86 0%, #2bd1bd 60%, #f3d9a6 100%); }
+.tide .shine { position: absolute; top: 0; bottom: 0; width: 18%; left: -20%;
+    background: -webkit-linear-gradient(left, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%);
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%);
+    -webkit-animation: shine 2.8s linear infinite; animation: shine 2.8s linear infinite; }
+@-webkit-keyframes shine { from { left: -20%; } to { left: 110%; } }
+@keyframes shine { from { left: -20%; } to { left: 110%; } }
+
 #bg, #bg2 { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; background-position: center; opacity: 0;
     -webkit-transition: opacity 1.6s ease; transition: opacity 1.6s ease; }
 #bg.on, #bg2.on { opacity: 0.18; }
@@ -147,12 +196,39 @@ body.roles #roles, body.winter #winter { display: block; }
         <div class="candy"><div class="fill" data-fill="1"></div></div></div>
 </div>
 
+<!-- Seabright (the hub): sunset sea, logo, hub rules, map + players, tide progress bar -->
+<div class="theme" id="seabright">
+    <div id="sunGlow"></div>
+    <div class="shade"></div>
+    <div id="sFx"></div>
+    <div id="sLogo"><img src="brand/seabright/wordmark.png" alt="Seabright"><div id="sTag"></div></div>
+    <div class="glass" id="sRulesBox"><h3>House rules</h3><ol id="sRules"></ol><p class="more">Full rules in game: F4 &gt; Rules, or type /rules.</p></div>
+    <div class="glass" id="sInfo">
+        <div class="row"><div class="col">Now docking at<b data-b="map">Seabright</b></div><div class="col" data-show="slots">Places<b data-b="slots"></b></div></div>
+        <div id="sTip"></div>
+    </div>
+    <div id="sFoot"><div class="t"><span class="l"><span data-b="sstatus">Spotting the coast</span> <span data-b="files"></span></span><span class="r" data-b="percent"></span></div>
+        <div class="tide"><div class="fill" data-fill="1"></div><div class="shine"></div></div></div>
+</div>
+
 <audio id="music" loop></audio>
 
 <script src="config.js"></script>
 <script>
 (function () {
     var cfg = window.HUBNET_LOADING || {};
+    // Per-map profile (config.js "profiles"): the first whose "match" (a regex) fits the map replaces
+    // the theme, tagline, tips and rules it sets. ?map= comes from the server's sv_loadingurl.
+    (function () {
+        var m = /[?&]map=([^&#]*)/.exec(window.location.search), map = m ? decodeURIComponent(m[1]) : "";
+        var ps = cfg.profiles || [];
+        for (var i = 0; i < ps.length; i++) {
+            if (ps[i].match && new RegExp(ps[i].match, "i").test(map)) {
+                for (var k in ps[i]) if (k !== "match") cfg[k] = ps[i][k];
+                break;
+            }
+        }
+    })();
     function $(id) { return document.getElementById(id); }
     function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
     function setText(el, s) { el.innerHTML = ""; el.appendChild(document.createTextNode(s == null ? "" : String(s))); }
@@ -167,11 +243,12 @@ body.roles #roles, body.winter #winter { display: block; }
     // Which look: ?theme= wins, then config ("auto" = winter in December, roles otherwise)
     var theme = param("theme") || cfg.theme || "auto";
     if (theme === "auto") theme = new Date().getMonth() === 11 ? "winter" : "roles";
-    if (theme !== "winter") theme = "roles";
+    if (theme !== "winter" && theme !== "seabright") theme = "roles";
     document.body.className = theme;
 
     // "ttt_rooftops_2016_v1" -> "Rooftops 2016"
     function prettyMap(map) {
+        if (/^hub_seabright/i.test(String(map || ""))) return "Seabright";
         var n = String(map || "").replace(/^(ttt|gm|cs|de|mg|rp|zs)_/i, "");
         n = n.replace(/_(v|b|a|rc|beta|alpha|final|fix)\d*[a-z]?$/i, "").replace(/_/g, " ");
         return n.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }) || map;
@@ -189,8 +266,12 @@ body.roles #roles, body.winter #winter { display: block; }
     show("slots", false);
 
     var rules = cfg.rules || [];
-    for (var i = 0; i < rules.length; i++) { var li = document.createElement("li"); setText(li, rules[i]); $("wRules").appendChild(li); }
-    if (!rules.length) $("tag").style.display = "none";
+    for (var i = 0; i < rules.length; i++) {
+        var li = document.createElement("li"); setText(li, rules[i]); $("wRules").appendChild(li);
+        var li3 = document.createElement("li"); setText(li3, rules[i]); $("sRules").appendChild(li3);
+    }
+    if (!rules.length) { $("tag").style.display = "none"; $("sRulesBox").style.display = "none"; }
+    setText($("sTag"), cfg.tagline || "");
 
     // Clock (roles corner)
     function pad(n) { return n < 10 ? "0" + n : "" + n; }
@@ -206,13 +287,15 @@ body.roles #roles, body.winter #winter { display: block; }
     var li2 = 0;
     function nextLine() {
         if (!lines.length) { $("tipRow").style.display = "none"; return; }
-        $("tipRow").style.opacity = 0; $("wTip").style.opacity = 0;
+        $("tipRow").style.opacity = 0; $("wTip").style.opacity = 0; $("sTip").style.opacity = 0;
         setTimeout(function () {
             var l = lines[li2 % lines.length]; li2++;
             setText($("tipLabel"), l[0]); setText($("tipText"), l[1]);
             var t = tips.length ? tips[li2 % tips.length] : "";
             setText($("wTip"), t);
-            $("tipRow").style.opacity = 1; $("wTip").style.opacity = 1;
+            var st = $("sTip"); st.innerHTML = "";
+            if (t) { var lab = document.createElement("i"); setText(lab, "TIP"); st.appendChild(lab); st.appendChild(document.createTextNode(t)); }
+            $("tipRow").style.opacity = 1; $("wTip").style.opacity = 1; st.style.opacity = 1;
         }, 450);
     }
     nextLine(); setInterval(nextLine, 7000);
@@ -239,17 +322,18 @@ body.roles #roles, body.winter #winter { display: block; }
     // Progress
     var total = 0, needed = 0, status = "Connecting";
     var STATUS = [
-        [/retrieving server info/i, "Getting server info", "Knocking on the door"],
-        [/mounting addons/i, "Mounting addons", "Unpacking the decorations"],
-        [/workshop complete|downloading/i, "Downloading content", "Wrapping your presents"],
-        [/sending client info/i, "Sending your info", "Hanging up your coat"],
-        [/client info sent/i, "Waiting for the server", "Finding you a seat"],
-        [/starting lua/i, "Starting up", "Lighting the fire"],
-        [/lua/i, "Loading scripts", "Lighting the fire"],
-        [/parsing game info|loading map|precach/i, "Loading the map", "Opening the door"],
+        [/retrieving server info/i, "Getting server info", "Knocking on the door", "Spotting the coast"],
+        [/mounting addons/i, "Mounting addons", "Unpacking the decorations", "Unpacking the beach bag"],
+        [/workshop complete|downloading/i, "Downloading content", "Wrapping your presents", "Bringing in the catch"],
+        [/sending client info/i, "Sending your info", "Hanging up your coat", "Checking in at the harbour"],
+        [/client info sent/i, "Waiting for the server", "Finding you a seat", "Finding you a sunbed"],
+        [/starting lua/i, "Starting up", "Lighting the fire", "Switching on the lights"],
+        [/lua/i, "Loading scripts", "Lighting the fire", "Switching on the lights"],
+        [/parsing game info|loading map|precach/i, "Loading the map", "Opening the door", "Stepping ashore"],
     ];
-    function friendly(s, winter) {
-        for (var i = 0; i < STATUS.length; i++) if (STATUS[i][0].test(s)) return STATUS[i][winter ? 2 : 1];
+    function friendly(s, look) { // look: false roles, true winter, 3 seabright
+        var col = look === 3 ? 3 : look ? 2 : 1;
+        for (var i = 0; i < STATUS.length; i++) if (STATUS[i][0].test(s)) return STATUS[i][col];
         return s;
     }
     function draw() {
@@ -261,7 +345,7 @@ body.roles #roles, body.winter #winter { display: block; }
         bind("percent", total > 0 || pct ? pct + "%" : "");
         bind("files", total > 0 ? "· " + done + " / " + total : "");
     }
-    function setStatus(s) { bind("status", friendly(s, false)); bind("wstatus", friendly(s, true)); }
+    function setStatus(s) { bind("status", friendly(s, false)); bind("wstatus", friendly(s, true)); bind("sstatus", friendly(s, 3)); }
     // The roles bar keeps its colours in place as it grows: size each colour block to the track
     function sizeTribar() {
         var bars = document.querySelectorAll(".tribar");
@@ -291,7 +375,9 @@ body.roles #roles, body.winter #winter { display: block; }
 
     // Preview in a normal browser: ?demo=1 fakes a join.
     if (param("demo")) {
-        GameDetails("Seabright TTT | Fully Custom | Classic Guns | Crates | Cosmetics", "", param("map") || "ttt_minecraft_haven", 24, "", "terrortown", 0, "en");
+        var sb = document.body.className === "seabright";
+        GameDetails(sb ? "Seabright | Casino · Arcade · Pier · Cinema" : "Seabright TTT | Fully Custom | Classic Guns | Crates | Cosmetics", "",
+            param("map") || (sb ? "hub_seabright_v7" : "ttt_minecraft_haven"), sb ? 32 : 24, "", sb ? "hub" : "terrortown", 0, "en");
         SetFilesTotal(504); var left = 504;
         var stop = param("stop") ? parseInt(param("stop"), 10) : 0;
         var iv = setInterval(function () {
@@ -300,6 +386,55 @@ body.roles #roles, body.winter #winter { display: block; }
             if (left === stop) { clearInterval(iv); if (!stop) SetStatusChanged("Sending client info..."); }
         }, 120);
     }
+})();
+</script>
+<!-- Seabright look: glints on the water under the sun, a few gulls drifting across. Plain ES5 + SVG,
+     redrawn on resize, no CSS transforms on SVG (GMod's old browser). -->
+<script>
+(function () {
+    if (document.body.className !== "seabright") return;
+    var NS = "http://www.w3.org/2000/svg", host = document.getElementById("sFx"), svg, W, H, glints = [], gulls = [];
+    function el(name, attrs, parent) { var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+    function build() {
+        host.innerHTML = ""; W = window.innerWidth; H = window.innerHeight;
+        svg = el("svg", { width: W, height: H }, host);
+        glints = []; gulls = [];
+        for (var i = 0; i < 46; i++) {
+            var g = el("rect", { height: Math.max(1, H * 0.0025), rx: 1, fill: "#fff2d0", opacity: 0 }, svg);
+            glints.push({ e: g, t: Math.random() * 3, life: 1 + Math.random() * 1.6 });
+        }
+        for (var j = 0; j < 4; j++) {
+            var p = el("path", { fill: "none", stroke: "#2a2036", "stroke-width": Math.max(1.5, W * 0.0011), "stroke-linecap": "round", opacity: 0.75 }, svg);
+            gulls.push({ e: p, x: Math.random() * W, y: H * (0.12 + Math.random() * 0.25), s: W * (0.008 + Math.random() * 0.006),
+                v: W * (0.006 + Math.random() * 0.008), ph: Math.random() * 6 });
+        }
+    }
+    // glints: short bright dashes on the sun's path (x around 72 %, below the horizon at 66.7 %)
+    function respawn(g) {
+        var y = 0.672 + Math.pow(Math.random(), 1.8) * 0.2;
+        var spread = 0.025 + (y - 0.67) * 0.25;
+        g.x = W * (0.72 + (Math.random() * 2 - 1) * spread); g.y = H * y;
+        g.w = W * (0.003 + Math.random() * 0.008) * (0.6 + (y - 0.67) * 3); g.t = 0; g.life = 0.8 + Math.random() * 1.8;
+    }
+    var last = new Date().getTime();
+    function step() {
+        var now = new Date().getTime(), dt = Math.min(0.1, (now - last) / 1000); last = now;
+        for (var i = 0; i < glints.length; i++) {
+            var g = glints[i]; g.t += dt;
+            if (g.x === undefined || g.t > g.life) respawn(g);
+            var a = Math.sin(Math.PI * g.t / g.life);
+            g.e.setAttribute("x", g.x - g.w / 2); g.e.setAttribute("y", g.y); g.e.setAttribute("width", g.w); g.e.setAttribute("opacity", (a * 0.7).toFixed(2));
+        }
+        for (var j = 0; j < gulls.length; j++) {
+            var b = gulls[j]; b.x += b.v * dt; b.ph += dt * 5.5;
+            if (b.x > W + 60) { b.x = -60; b.y = H * (0.1 + Math.random() * 0.27); }
+            var f = Math.sin(b.ph) * b.s * 0.55, sz = b.s, y = b.y + Math.sin(b.ph * 0.2) * sz * 0.6;
+            b.e.setAttribute("d", "M" + (b.x - sz) + "," + (y + f * 0.3) + " Q" + (b.x - sz * 0.5) + "," + (y - sz * 0.45 - f) + " " + b.x + "," + y +
+                " Q" + (b.x + sz * 0.5) + "," + (y - sz * 0.45 - f) + " " + (b.x + sz) + "," + (y + f * 0.3));
+        }
+    }
+    build(); setInterval(step, 33);
+    var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(build, 200); });
 })();
 </script>
 <!-- Winter decorations: snowy ledge + icicles, a light string with every bulb hanging off the wire,
